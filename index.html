@@ -4,71 +4,104 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cookie Robux</title>
-  <meta name="description" content="Cookie Robux — Live stock, calculator, and delivery info for Account, Gamepass, and Group Payouts." />
+  <meta name="description" content="Cookie Robux — Live stock, instant calculator, and clean Robux delivery via Gamepass, Account, and Group Payouts." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #fff2f8;
-      --bg-bottom: #ffe1f0;
+      --bg-top: #fff5fa;
+      --bg-mid: #ffe8f4;
+      --bg-bottom: #ffdcef;
       --card: #ffffff;
-      --card-soft: #fff6fb;
-      --border: #f8c6df;
-      --border-strong: #f29ec8;
-      --pink: #ff3e9d;
-      --pink-dark: #d91c79;
-      --pink-soft: #ffe4f2;
+      --card-soft: #fff7fb;
+      --card-elev: #fff0f8;
+      --border: #f6c4de;
+      --border-strong: #ee97c5;
+      --pink: #ff3b9a;
+      --pink-dark: #d11773;
+      --pink-deep: #9c1157;
+      --pink-soft: #ffe3f2;
       --rose-err: #d91c4b;
       --rose-err-bg: #fff0f4;
-      --text: #3b172b;
-      --muted: #7f4c68;
-      --green: #16a34a;
+      --text: #2e1121;
+      --muted: #784863;
+      --green: #15803d;
       --green-bg: #ecfdf3;
-      --radius-xl: 28px;
-      --radius-lg: 20px;
+      --green-border: #86efac;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --red: #be123c;
+      --red-bg: #fff1f2;
+      --red-border: #fda4af;
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
       --radius-pill: 999px;
-      --shadow-sm: 0 6px 18px rgba(217, 28, 121, 0.08);
-      --shadow-md: 0 12px 28px rgba(217, 28, 121, 0.11);
+      --shadow-sm: 0 6px 20px rgba(209, 23, 115, 0.07);
+      --shadow-md: 0 14px 34px rgba(209, 23, 115, 0.10);
+      --shadow-lg: 0 24px 60px rgba(46, 17, 33, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: "Nunito", system-ui, -apple-system, Segoe UI, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, sans-serif;
       color: var(--text);
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      background:
+        radial-gradient(900px 420px at 12% -5%, rgba(255, 118, 189, 0.22), transparent 65%),
+        radial-gradient(800px 400px at 88% 0%, rgba(255, 62, 157, 0.14), transparent 60%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
       min-height: 100vh;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .brand-title {
-      font-family: "Fredoka", "Nunito", system-ui, sans-serif;
+    h1, h2, h3, .brand-title, .font-display {
+      font-family: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
       letter-spacing: -0.01em;
     }
 
+    /* Announcement Bar */
+    .announce-bar {
+      background: linear-gradient(90deg, var(--pink-dark), var(--pink), #ff59ab);
+      color: #ffffff;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 0.01em;
+    }
+    .announce-bar.hidden { display: none; }
+
     .wrap {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 20px 18px 48px;
+      padding: 20px 18px 56px;
     }
 
-    /* Top Pill Navbar — Solid & Fast (solid zero-lag surface) */
+    /* Top Pill Navbar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.94);
       border: 2px solid var(--border);
       border-radius: var(--radius-pill);
       padding: 10px 18px;
       box-shadow: var(--shadow-sm);
       margin-bottom: 24px;
       flex-wrap: wrap;
+      position: sticky;
+      top: 12px;
+      z-index: 30;
     }
 
     .brand {
@@ -80,17 +113,18 @@
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #ff5ca8, #d91c79);
+      background: linear-gradient(135deg, #ff63b1, #d11773);
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(209, 23, 115, 0.25);
     }
 
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: var(--pink-dark);
     }
@@ -98,15 +132,15 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: wrap;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
-      font-weight: 800;
-      font-size: 0.9rem;
+      font-weight: 700;
+      font-size: 0.88rem;
       padding: 7px 14px;
       border-radius: var(--radius-pill);
       transition: background-color 0.15s ease, color 0.15s ease;
@@ -117,6 +151,27 @@
       color: var(--pink-dark);
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-rate-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: #ffffff;
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(209, 23, 115, 0.22);
+      transition: transform 0.15s ease;
+    }
+
     .min-pill {
       display: inline-flex;
       align-items: center;
@@ -125,8 +180,8 @@
       color: var(--pink-dark);
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-pill);
-      padding: 6px 13px;
-      font-size: 0.84rem;
+      padding: 5px 13px;
+      font-size: 0.82rem;
       font-weight: 800;
     }
 
@@ -136,19 +191,19 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      margin: 28px 0 14px;
+      margin: 34px 0 14px;
       flex-wrap: wrap;
     }
 
     .section-head h2 {
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       color: var(--text);
     }
 
     .section-sub {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--muted);
-      font-weight: 700;
+      font-weight: 600;
     }
 
     /* Cards */
@@ -163,10 +218,10 @@
       min-width: 0;
     }
 
-    /* Top Row: Calculator + Live Stock (Equal Height, Clean Alignment) */
+    /* Top Row: Calculator + Live Stock */
     .top-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
       gap: 20px;
       align-items: stretch;
     }
@@ -181,11 +236,11 @@
     }
 
     .card-title {
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       color: var(--text);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     .badge-pink {
@@ -197,6 +252,18 @@
       font-size: 0.8rem;
       font-weight: 800;
       white-space: nowrap;
+    }
+
+    .badge-premium {
+      background: linear-gradient(135deg, #ff3b9a, #b81063);
+      color: #ffffff;
+      border: none;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(209, 23, 115, 0.25);
     }
 
     /* Method Tabs inside Calculator */
@@ -217,19 +284,43 @@
       color: var(--muted);
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.88rem;
-      padding: 9px 10px;
+      font-size: 0.87rem;
+      padding: 10px 8px;
       border-radius: var(--radius-pill);
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .seg-btn:hover:not(.active) {
+      color: var(--pink-dark);
+      background: rgba(255, 62, 157, 0.07);
     }
 
     .seg-btn.active {
       background: linear-gradient(135deg, var(--pink), var(--pink-dark));
       color: #ffffff;
+      box-shadow: 0 4px 12px rgba(209, 23, 115, 0.28);
     }
 
-    /* Amount Display & Slider */
+    .tab-rate-chip {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(209, 23, 115, 0.12);
+      color: var(--pink-dark);
+      font-weight: 800;
+    }
+
+    .seg-btn.active .tab-rate-chip {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    /* Amount Input & Price Display */
     .amount-header {
       display: flex;
       align-items: flex-end;
@@ -241,63 +332,56 @@
 
     .amount-input-row {
       display: inline-flex;
-      align-items: baseline;
-      gap: 6px;
-      margin-top: 2px;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
     }
 
     .amount-big {
       font-family: "Fredoka", sans-serif;
-      font-size: 2.15rem;
+      font-size: 2.05rem;
       font-weight: 700;
       color: var(--pink-dark);
       line-height: 1.1;
-      width: 175px;
+      width: 185px;
       background: var(--card-soft);
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 2px 10px;
+      padding: 5px 12px;
       outline: none;
-      -moz-appearance: textfield;
-    }
-
-    .amount-big::-webkit-outer-spin-button,
-    .amount-big::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .amount-big:focus {
       border-color: var(--pink);
       background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(255, 59, 154, 0.12);
     }
 
     .amount-suffix {
       font-family: "Fredoka", sans-serif;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: var(--pink-dark);
-      line-height: 1.1;
     }
+
+    .price-box { text-align: right; }
 
     .price-big {
       font-family: "Fredoka", sans-serif;
-      font-size: 1.85rem;
+      font-size: 2.05rem;
       font-weight: 700;
       color: var(--text);
       line-height: 1.1;
     }
 
     .price-sub {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       font-weight: 700;
-      text-align: right;
     }
 
-    .slider-wrap {
-      margin: 8px 0 12px;
-    }
+    .slider-wrap { margin: 8px 0 12px; }
 
     input[type="range"] {
       -webkit-appearance: none;
@@ -316,9 +400,9 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: var(--pink);
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
       border: 3px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(217, 28, 121, 0.35);
+      box-shadow: 0 3px 10px rgba(209, 23, 115, 0.35);
       cursor: pointer;
     }
 
@@ -326,26 +410,24 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: var(--pink);
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
       border: 3px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(217, 28, 121, 0.35);
+      box-shadow: 0 3px 10px rgba(209, 23, 115, 0.35);
       cursor: pointer;
     }
 
     .slider-scale {
       display: flex;
       justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 0.77rem;
+      font-weight: 700;
       color: var(--muted);
       margin-top: 6px;
     }
 
-    .slider-scale .min-mark {
-      color: var(--pink-dark);
-    }
+    .slider-scale .min-mark { color: var(--pink-dark); font-weight: 800; }
 
-    /* Minimum Order Error Alert */
+    /* Minimum Order Error */
     .min-error {
       display: none;
       align-items: center;
@@ -355,20 +437,17 @@
       color: var(--rose-err);
       border-radius: 14px;
       padding: 10px 14px;
-      font-size: 0.88rem;
-      font-weight: 800;
+      font-size: 0.86rem;
+      font-weight: 700;
       margin: 10px 0 12px;
     }
-
-    .min-error.show {
-      display: flex;
-    }
+    .min-error.show { display: flex; }
 
     /* Preset Buttons */
     .presets {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin: 10px 0 16px;
     }
 
@@ -378,11 +457,11 @@
       color: var(--text);
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.84rem;
-      padding: 7px 13px;
+      font-size: 0.82rem;
+      padding: 7px 14px;
       border-radius: var(--radius-pill);
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: all 0.14s ease;
     }
 
     .preset-btn:hover,
@@ -392,12 +471,12 @@
       color: var(--pink-dark);
     }
 
-    /* Calculator Breakdown Box */
+    /* Breakdown Boxes */
     .breakdown {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      margin-top: auto;
+      margin-bottom: 12px;
     }
 
     .stat-box {
@@ -408,8 +487,8 @@
     }
 
     .stat-label {
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 0.76rem;
+      font-weight: 700;
       color: var(--muted);
       margin-bottom: 3px;
     }
@@ -421,64 +500,81 @@
       color: var(--text);
     }
 
+    /* Group Bar inside Calculator */
     .calc-group-bar {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 12px;
-      background: var(--card-soft);
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #fff5fa, #ffe9f5);
       border: 1.5px solid var(--border-strong);
       border-radius: 16px;
-      padding: 10px 14px;
+      padding: 11px 14px;
+      flex-wrap: wrap;
+    }
+    .calc-group-bar.show { display: flex; }
+
+    .calc-group-info { display: flex; flex-direction: column; min-width: 0; }
+    .calc-group-title { font-family: "Fredoka", sans-serif; font-size: 0.98rem; font-weight: 700; color: var(--text); }
+    .calc-group-sub { font-size: 0.77rem; font-weight: 600; color: var(--muted); }
+    .calc-group-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+    /* Quick Order Ticket Row */
+    .order-ticket-row {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
       flex-wrap: wrap;
     }
 
-    .calc-group-bar.show {
-      display: flex;
-    }
-
-    .calc-group-info {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .calc-group-title {
-      font-family: "Fredoka", sans-serif;
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .calc-group-sub {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .calc-group-actions {
+    .crypto-mini-select {
       display: flex;
       align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .crypto-chip-btn {
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .crypto-chip-btn.active {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+      color: var(--pink-dark);
     }
 
     .min-footnote {
-      margin-top: 12px;
-      font-size: 0.82rem;
-      font-weight: 800;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--pink-dark);
       background: var(--card-soft);
       border: 1.5px dashed var(--border-strong);
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 7px 12px;
       text-align: center;
     }
 
-    /* Live Stock Card (Right Column) */
+    /* Live Stock & Mascot Card */
     .stock-card {
-      background: linear-gradient(180deg, #ffffff 0%, #fff4fa 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #fff3f9 100%);
       justify-content: space-between;
     }
 
@@ -488,34 +584,76 @@
       gap: 7px;
       background: var(--green-bg);
       color: var(--green);
-      border: 1.5px solid #a7f3d0;
+      border: 1.5px solid var(--green-border);
       padding: 5px 12px;
       border-radius: var(--radius-pill);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
+    }
+
+    .status-pill.limited {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .status-pill.offline {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-border);
     }
 
     .status-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--green);
+      background: currentColor;
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.18);
     }
 
     .mascot-frame {
+      position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
-      margin: 6px 0 12px;
+      margin: 4px 0 14px;
     }
 
-    .mascot-frame img {
+    .mascot-ring {
+      position: relative;
+      width: 248px;
+      height: 248px;
+      border-radius: 26px;
+      padding: 5px;
+      background: linear-gradient(135deg, #ff7bc0, #ffd1e8, #ff3b9a);
+      box-shadow: 0 16px 34px rgba(209, 23, 115, 0.18);
+      overflow: hidden;
+    }
+
+    .mascot-ring img {
       width: 100%;
-      max-width: 220px;
-      height: auto;
-      border-radius: 22px;
-      border: 2px solid var(--border);
+      height: 100%;
+      object-fit: cover;
+      border-radius: 21px;
       display: block;
+      background: #ffe9f4;
+    }
+
+    .mascot-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 21px;
+      background: linear-gradient(145deg, #ffe3f2, #ffd0e8);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--pink-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      gap: 6px;
     }
 
     .stock-metrics {
@@ -528,8 +666,13 @@
       background: #ffffff;
       border: 1.5px solid var(--border);
       border-radius: 16px;
-      padding: 12px 14px;
+      padding: 13px 12px;
       text-align: center;
+    }
+
+    .metric-big.highlight {
+      border-color: var(--pink);
+      background: linear-gradient(180deg, #ffffff, #fff4fa);
     }
 
     .metric-big .val {
@@ -541,20 +684,191 @@
     }
 
     .metric-big .lbl {
-      font-size: 0.8rem;
-      font-weight: 800;
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--muted);
+      margin-top: 2px;
     }
 
     .stock-note {
       margin-top: 10px;
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    
+    /* Interactive Side-by-Side Comparison Card */
+    .compare-card {
+      margin-top: 20px;
+      padding: 20px 22px;
+    }
+
+    .compare-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .compare-head h2 {
+      font-size: 1.25rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .compare-hint {
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--muted);
     }
 
-    /* Middle Row: 3 Delivery Methods */
+    .compare-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      background: var(--card-soft);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      text-align: left;
+    }
+
+    .compare-table th {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 12px 14px;
+      background: #fff0f8;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .compare-table td {
+      padding: 13px 14px;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text);
+      border-bottom: 1px solid #f8d4e7;
+      vertical-align: middle;
+    }
+
+    .compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-row {
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    .compare-row:hover {
+      background: #ffeef7;
+    }
+
+    .compare-row.active {
+      background: linear-gradient(90deg, #ffe3f2 0%, #fff4fa 100%);
+    }
+
+    .compare-row.active td:first-child {
+      box-shadow: inset 4px 0 0 var(--pink);
+    }
+
+    .cmp-method-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .cmp-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .compare-row.active .cmp-dot {
+      background: var(--pink);
+      box-shadow: 0 0 0 3px rgba(255, 59, 154, 0.22);
+    }
+
+    .cmp-pill-tax {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .cmp-pill-tax.zero {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .cmp-pill-tax.fee {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .cmp-est {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1rem;
+      color: var(--pink-dark);
+      white-space: nowrap;
+    }
+
+    /* Anime Art Frame on Delivery Method Cards */
+    .method-art {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      margin-bottom: 15px;
+      background: var(--card-soft);
+    }
+
+    .method-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .method-card:hover .method-art img {
+      transform: scale(1.03);
+    }
+
+    .method-art-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(46, 17, 33, 0.18);
+    }
+
+    /* Middle Row: 3 Delivery Methods (Gamepass -> Account -> Group Payouts) */
     .methods-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -563,22 +877,35 @@
     }
 
     .method-card {
-      padding: 20px;
+      padding: 22px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
-    .method-art {
-      width: 100%;
+    .method-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .method-icon-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
       border-radius: 18px;
-      overflow: hidden;
+      background: linear-gradient(135deg, #fff5fa, #ffe5f3);
       border: 1.5px solid var(--border);
-      margin-bottom: 14px;
-      background: var(--card-soft);
+      margin-bottom: 16px;
     }
 
-    .method-art img {
-      width: 100%;
-      height: auto;
-      display: block;
+    .method-icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(209, 23, 115, 0.24);
     }
 
     .method-head {
@@ -589,32 +916,29 @@
       margin-bottom: 8px;
     }
 
-    .method-head h3 {
-      font-size: 1.25rem;
-      color: var(--text);
-    }
+    .method-head h3 { font-size: 1.25rem; color: var(--text); }
 
     .method-desc {
-      font-size: 0.92rem;
+      font-size: 0.89rem;
       color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
     }
 
     .method-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
     .method-list li {
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.86rem;
+      font-weight: 600;
       color: var(--text);
     }
 
@@ -623,7 +947,6 @@
       height: 18px;
       flex-shrink: 0;
       margin-top: 2px;
-      color: var(--pink);
     }
 
     .btn-row {
@@ -646,14 +969,15 @@
       padding: 10px 16px;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       cursor: pointer;
       flex: 1;
       text-align: center;
-      transition: opacity 0.15s ease;
+      box-shadow: 0 4px 12px rgba(209, 23, 115, 0.22);
+      transition: opacity 0.15s ease, transform 0.12s ease;
     }
 
-    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
 
     .btn-soft {
       display: inline-flex;
@@ -667,14 +991,16 @@
       padding: 9px 14px;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       cursor: pointer;
       transition: background-color 0.15s ease;
     }
 
     .btn-soft:hover { background: #ffd4eb; }
 
-    /* Bottom Row: MM + Crypto */
+    .btn-sm { padding: 7px 13px; font-size: 0.8rem; flex: initial; }
+
+    /* Trust Row: MM + Payment */
     .trust-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -701,42 +1027,15 @@
       flex-wrap: wrap;
     }
 
-    .mm-info {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .mm-name {
-      font-family: "Fredoka", sans-serif;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .mm-handle {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      word-break: break-all;
-    }
-
-    .mm-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .btn-sm {
-      padding: 7px 13px;
-      font-size: 0.82rem;
-      flex: initial;
-    }
+    .mm-info { display: flex; flex-direction: column; min-width: 0; }
+    .mm-name { font-family: "Fredoka", sans-serif; font-size: 1.02rem; font-weight: 700; color: var(--text); }
+    .mm-handle { font-size: 0.8rem; font-weight: 600; color: var(--muted); word-break: break-all; }
+    .mm-actions { display: flex; align-items: center; gap: 7px; }
 
     .crypto-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       margin: 12px 0 16px;
     }
 
@@ -746,61 +1045,666 @@
       color: var(--pink-dark);
       font-family: "Fredoka", sans-serif;
       font-weight: 700;
-      font-size: 0.96rem;
-      padding: 9px 16px;
+      font-size: 0.94rem;
+      padding: 8px 16px;
       border-radius: var(--radius-pill);
     }
 
-    .footer-note {
-      margin-top: 28px;
-      text-align: center;
-      font-size: 0.86rem;
-      font-weight: 800;
+    /* Compact FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-q {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .faq-a {
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--muted);
+    }
+
+    /* Footer */
+    .footer-bar {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .admin-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .admin-trigger-btn:hover {
+      border-color: var(--pink);
+      color: var(--pink-dark);
+      background: #ffffff;
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
       background: var(--text);
       color: #ffffff;
       padding: 10px 18px;
       border-radius: var(--radius-pill);
-      font-weight: 800;
-      font-size: 0.86rem;
+      font-weight: 700;
+      font-size: 0.85rem;
       opacity: 0;
       pointer-events: none;
       transition: transform 0.2s ease, opacity 0.2s ease;
-      z-index: 50;
+      z-index: 200;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
     }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* ================= ADMIN MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 10, 24, 0.62);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .admin-modal {
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      background: #ffffff;
+      border: 2px solid var(--border-strong);
+      border-radius: 26px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .admin-modal.login-mode { max-width: 420px; }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px;
+      background: linear-gradient(135deg, #fff5fa, #ffe6f3);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .admin-header h3 {
+      font-size: 1.25rem;
+      color: var(--pink-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-close-btn:hover { background: var(--pink-soft); color: var(--pink-dark); }
+
+    .admin-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Login Gate */
+    .login-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .login-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .inp, .sel {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      outline: none;
+    }
+
+    .inp:focus, .sel:focus {
+      border-color: var(--pink);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(255, 59, 154, 0.12);
+    }
+
+    .login-err {
+      display: none;
+      color: var(--rose-err);
+      background: var(--rose-err-bg);
+      border: 1.5px solid var(--rose-err);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .login-err.show { display: block; }
+
+    /* Admin Tabs */
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 12px 22px 0;
+      border-bottom: 1.5px solid var(--border);
+      background: #fffafd;
+      flex-wrap: wrap;
+    }
+
+    .admin-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 10px 14px;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      color: var(--pink-dark);
+      border-bottom-color: var(--pink);
+    }
+
+    .admin-pane { display: none; }
+    .admin-pane.active { display: block; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .admin-section-title {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin: 14px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+
+    .admin-section-title:first-child { margin-top: 0; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .admin-mm-editor {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .admin-mm-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.3fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* World Map & Analytics */
+    .analytics-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .kpi-card .kpi-num {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+    }
+
+    .kpi-card .kpi-lbl {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .map-shell {
+      position: relative;
+      background: linear-gradient(180deg, #fff6fb, #ffeef7);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .map-shell svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-country {
+      stroke: #ffffff;
+      stroke-width: 0.6;
+      transition: fill 0.15s ease, opacity 0.15s ease;
+      cursor: pointer;
+    }
+
+    .map-country:hover {
+      stroke: var(--pink-deep);
+      stroke-width: 1.1;
+    }
+
+    .map-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--text);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 10;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .map-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 6px;
+      padding: 0 4px;
+    }
+
+    .country-table {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .country-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 74px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .country-bar-bg {
+      height: 10px;
+      background: var(--pink-soft);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .country-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--pink), var(--pink-dark));
+      border-radius: var(--radius-pill);
+    }
+
+    .admin-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 22px;
+      border-top: 1.5px solid var(--border);
+      background: #fffafd;
+      flex-wrap: wrap;
+    }
+
+    
+    /* v4 Admin Analytics Upgrades */
+    .sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .sync-badge.global {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .sync-badge.local {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .an-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .an-panel {
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+
+    .an-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .an-panel-title {
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .range-pills {
+      display: inline-flex;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+    }
+
+    .range-pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .range-pill.active {
+      background: var(--pink);
+      color: #ffffff;
+    }
+
+    .sparkline-box svg {
+      width: 100%;
+      height: 110px;
+      display: block;
+    }
+
+    .demand-insight {
+      background: linear-gradient(135deg, #ffe3f2, #fff5fa);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 12px;
+    }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .heat-cell {
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+    }
+
+    .heat-cell .hc-lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .heat-cell .hc-val {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .feed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .feed-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .feed-chip {
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.71rem;
+      font-weight: 800;
+    }
+
+    .click-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .click-stat {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .click-stat .cs-num {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+    }
+
+    .click-stat .cs-lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .an-grid-2 { grid-template-columns: minmax(0, 1fr); }
+      .heatmap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .click-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     /* Responsive */
     @media (max-width: 920px) {
-      .top-grid,
-      .methods-grid,
-      .trust-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      .top-grid, .methods-grid, .trust-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+      .analytics-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 600px) {
       .card { padding: 18px; border-radius: 22px; }
-      .breakdown { grid-template-columns: minmax(0, 1fr); }
-      .amount-big { font-size: 1.8rem; width: 145px; }
-      .price-big { font-size: 1.55rem; }
+      .breakdown, .form-grid, .form-grid-3 { grid-template-columns: minmax(0, 1fr); }
+      .amount-big { font-size: 1.7rem; width: 150px; }
+      .price-big { font-size: 1.65rem; }
+      .admin-mm-item { grid-template-columns: 1fr; }
+      .seg-btn { font-size: 0.78rem; padding: 9px 4px; flex-direction: column; gap: 2px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <!-- Dynamic Announcement Banner -->
+  <div class="announce-bar" id="announceBar">
+    <span id="announceText">650K+ Clean Robux in Stock • Instant Account &amp; Gamepass Delivery • Group Payouts $6.00/1K</span>
+  </div>
+
+  <div class="wrap" id="top">
     <!-- Top Pill Navbar -->
     <header class="topbar">
       <a href="#top" class="brand">
@@ -820,48 +1724,62 @@
         <a href="#calculator">Calculator</a>
         <a href="#methods">Delivery Info</a>
         <a href="#trust">MM &amp; Crypto</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
-      <span class="min-pill" id="navMinPill">Minimum: 50K Robux</span>
+      <div class="nav-right">
+        <span class="nav-rate-pill" id="navRatePill">Gamepass: $3.90 / 1K</span>
+        <span class="min-pill" id="navMinPill">Min: 50K R$</span>
+      </div>
     </header>
 
-    <!-- Top Row: Calculator + Live Stock -->
+    <!-- Top Row: Calculator + Live Stock / Mascot -->
     <section id="calculator" class="top-grid">
       <!-- Calculator Card -->
       <div class="card">
         <div class="card-title-row">
           <h1 class="card-title">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="4" y="3" width="16" height="18" rx="4" stroke="#d91c79" stroke-width="2.2"/>
+              <rect x="4" y="3" width="16" height="18" rx="4" stroke="#d11773" stroke-width="2.2"/>
               <rect x="7.5" y="6.5" width="9" height="3.5" rx="1.2" fill="#ff8ec7"/>
-              <circle cx="9" cy="13.5" r="1.2" fill="#d91c79"/>
-              <circle cx="12" cy="13.5" r="1.2" fill="#d91c79"/>
-              <circle cx="15" cy="13.5" r="1.2" fill="#d91c79"/>
-              <circle cx="9" cy="17" r="1.2" fill="#d91c79"/>
-              <circle cx="12" cy="17" r="1.2" fill="#d91c79"/>
-              <circle cx="15" cy="17" r="1.2" fill="#d91c79"/>
+              <circle cx="9" cy="13.5" r="1.2" fill="#d11773"/>
+              <circle cx="12" cy="13.5" r="1.2" fill="#d11773"/>
+              <circle cx="15" cy="13.5" r="1.2" fill="#d11773"/>
+              <circle cx="9" cy="17" r="1.2" fill="#d11773"/>
+              <circle cx="12" cy="17" r="1.2" fill="#d11773"/>
+              <circle cx="15" cy="17" r="1.2" fill="#d11773"/>
             </svg>
             Robux Calculator
           </h1>
           <span class="badge-pink" id="rateBadge">$3.90 / 1K</span>
         </div>
 
+        <!-- EXACT SEQUENCE: Gamepass -> Account -> Group Payout -->
         <div class="seg-tabs" role="tablist" aria-label="Delivery method">
-          <button type="button" class="seg-btn active" data-method="account" role="tab" aria-selected="true">Account</button>
-          <button type="button" class="seg-btn" data-method="gamepass" role="tab" aria-selected="false">Gamepass</button>
-          <button type="button" class="seg-btn" data-method="group" role="tab" aria-selected="false">Group Payout</button>
+          <button type="button" class="seg-btn active" data-method="gamepass" role="tab" aria-selected="true">
+            <span>Gamepass</span>
+            <span class="tab-rate-chip" id="tabRateGamepass">$3.90</span>
+          </button>
+          <button type="button" class="seg-btn" data-method="account" role="tab" aria-selected="false">
+            <span>Account</span>
+            <span class="tab-rate-chip" id="tabRateAccount">$3.90</span>
+          </button>
+          <button type="button" class="seg-btn" data-method="group" role="tab" aria-selected="false">
+            <span>Group Payout</span>
+            <span class="tab-rate-chip" id="tabRateGroup">$6.00</span>
+          </button>
         </div>
 
         <div class="amount-header">
           <div>
-            <label for="amountDisplay" class="stat-label">Selected Amount</label>
+            <label for="amountDisplay" class="stat-label">Type or Slide Amount</label>
             <div class="amount-input-row">
               <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="amount-big" id="amountDisplay" value="50000" aria-label="Robux amount" />
               <span class="amount-suffix">R$</span>
             </div>
           </div>
-          <div>
-            <div class="price-sub">Estimated Price</div>
+          <div class="price-box">
+            <div class="price-sub" id="priceSubLabel">Estimated Price ($3.90/1K)</div>
             <div class="price-big" id="priceDisplay">$195.00</div>
           </div>
         </div>
@@ -880,7 +1798,7 @@
             <circle cx="12" cy="12" r="9.5" stroke="#d91c4b" stroke-width="2.2"/>
             <path d="M12 7.5v5.5M12 16.5h.01" stroke="#d91c4b" stroke-width="2.4" stroke-linecap="round"/>
           </svg>
-          <span id="minErrorText">Minimum order is 50K Robux. Please select 50K or higher.</span>
+          <span id="minErrorText">Minimum order is 50K Robux. Please enter 50,000 or higher.</span>
         </div>
 
         <div class="presets" id="presetsWrap">
@@ -891,17 +1809,18 @@
           <button type="button" class="preset-btn" data-k="500">500K</button>
         </div>
 
-        <div class="breakdown" id="calcBreakdown">
+        <div class="breakdown">
           <div class="stat-box">
-            <div class="stat-label" id="box1Label">You Receive</div>
-            <div class="stat-val" id="box1Val">50,000 R$ (0% Tax)</div>
+            <div class="stat-label" id="box1Label">You Receive After 30% Tax</div>
+            <div class="stat-val" id="box1Val">35,000 R$</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label" id="box2Label">Delivery Speed</div>
-            <div class="stat-val" id="box2Val">Instant Handoff</div>
+            <div class="stat-label" id="box2Label">List Pass At (To Get Full)</div>
+            <div class="stat-val" id="box2Val">71,429 R$</div>
           </div>
         </div>
 
+        <!-- Group Payout Quick Bar -->
         <div class="calc-group-bar" id="calcGroupBar">
           <div class="calc-group-info">
             <span class="calc-group-title" id="calcGroupName">Sillycool Studios</span>
@@ -913,12 +1832,21 @@
           </div>
         </div>
 
+        <!-- Copy Order Ticket Bar -->
+        <div class="order-ticket-row">
+          <div class="crypto-mini-select" id="calcCryptoSelect"></div>
+          <button type="button" class="btn-primary btn-sm" id="copyOrderBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2.5" stroke="#fff" stroke-width="2.2"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5" stroke="#fff" stroke-width="2.2"/></svg>
+            Copy Order Summary
+          </button>
+        </div>
+
         <div class="min-footnote" id="calcMinNote">
           Minimum order for all methods is 50K Robux.
         </div>
       </div>
 
-      <!-- Live Stock Card -->
+      <!-- Live Stock & Anime Mascot Card -->
       <aside class="card stock-card">
         <div class="card-title-row">
           <h2 class="card-title">Live Stock</h2>
@@ -929,7 +1857,13 @@
         </div>
 
         <div class="mascot-frame">
-          <img src="assets/mascot-cookie.svg" alt="Cookie Robux kawaii chibi mascot" width="260" height="220" decoding="async" />
+          <div class="mascot-ring">
+            <img id="mascotImg" src="assets/mascot.png" alt="Cookie Robux anime mascot" decoding="async" />
+            <div class="mascot-fallback" id="mascotFallback">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#ff8ec7"/><circle cx="9" cy="10" r="1.4" fill="#7a1b4b"/><circle cx="15" cy="10" r="1.4" fill="#7a1b4b"/><path d="M9 14.5c1.2 1.3 4.8 1.3 6 0" stroke="#7a1b4b" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Save mascot image as<br><code>assets/mascot.png</code></span>
+            </div>
+          </div>
         </div>
 
         <div>
@@ -938,114 +1872,173 @@
               <div class="val" id="stockDisplay">650K+</div>
               <div class="lbl">Available Stock</div>
             </div>
-            <div class="metric-big">
+            <div class="metric-big highlight">
               <div class="val" id="rateDisplay">$3.90 / 1K</div>
-              <div class="lbl">Current Rate</div>
+              <div class="lbl" id="rateMethodLabel">Gamepass Rate</div>
             </div>
           </div>
-          <p class="stock-note" id="stockSubtitle">Clean payout Robux from game • Minimum order: 50K R$</p>
+          <p class="stock-note" id="stockSubtitle">Clean payout Robux from game revenue • Minimum order: 50K R$</p>
         </div>
       </aside>
     </section>
 
-    <!-- Middle Row: 3 Explanations -->
+
+    <!-- Interactive Side-by-Side Method Comparison Table (Directly Under Calculator) -->
+    <section class="card compare-card" id="compare" aria-label="Method comparison">
+      <div class="compare-head">
+        <h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" stroke="#d11773" stroke-width="2.1"/><path d="M3 10h18M9 10v10M15 10v10" stroke="#d11773" stroke-width="1.8"/></svg>
+          Quick Method Comparison
+        </h2>
+        <span class="compare-hint">Click any row to switch calculator • Live totals for <strong id="cmpAmountLabel">50,000 R$</strong></span>
+      </div>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Rate</th>
+              <th>Est. Total</th>
+              <th>Roblox Tax</th>
+              <th>Wait Time</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="compare-row active" data-cmp-method="gamepass">
+              <td><span class="cmp-method-cell"><span class="cmp-dot"></span>Gamepass</span></td>
+              <td><span class="badge-pink" id="cmpRateGamepass">$3.90 / 1K</span></td>
+              <td class="cmp-est" id="cmpEstGamepass">$195.00</td>
+              <td><span class="cmp-pill-tax fee">30% Tax</span></td>
+              <td>5–7 Days Pending</td>
+              <td>Main account, no group wait</td>
+            </tr>
+            <tr class="compare-row" data-cmp-method="account">
+              <td><span class="cmp-method-cell"><span class="cmp-dot"></span>Account</span></td>
+              <td><span class="badge-pink" id="cmpRateAccount">$3.90 / 1K</span></td>
+              <td class="cmp-est" id="cmpEstAccount">$195.00</td>
+              <td><span class="cmp-pill-tax zero">0% Tax</span></td>
+              <td>Instant Handoff</td>
+              <td>Fastest 0% tax bulk Robux</td>
+            </tr>
+            <tr class="compare-row" data-cmp-method="group">
+              <td><span class="cmp-method-cell"><span class="cmp-dot"></span>Group Payout</span></td>
+              <td><span class="badge-premium" id="cmpRateGroup">$6.00 / 1K</span></td>
+              <td class="cmp-est" id="cmpEstGroup">$300.00</td>
+              <td><span class="cmp-pill-tax zero">0% Tax</span></td>
+              <td>14-Day Group Rule</td>
+              <td>Cleanest 0% tax direct to main</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Middle Row: 3 Delivery Methods (EXACT SEQUENCE: Gamepass -> Account -> Group Payouts) -->
     <div class="section-head" id="methods">
       <h2>How Delivery Methods Work</h2>
-      <span class="section-sub">Clear breakdown of Account, Gamepass &amp; Group Payouts • Minimum: 50K Robux</span>
+      <span class="section-sub">Gamepass → Account → Group Payouts • Minimum: <span id="methodsMinText">50K</span> Robux</span>
     </div>
 
     <section class="methods-grid">
-      <!-- Account -->
+      <!-- 1. Gamepass -->
       <article class="card method-card">
         <div class="method-art">
-          <img src="assets/method-account.svg" alt="Account handoff illustration" width="280" height="150" decoding="async" />
-        </div>
-        <div class="method-head">
-          <h3>Account</h3>
-          <span class="badge-pink">Instant • 0% Tax</span>
-        </div>
-        <p class="method-desc">
-          You receive a pre-loaded Roblox account that already holds your Robux balance — no waiting period.
-        </p>
-        <ul class="method-list">
-          <li>
-            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe4f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d91c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Full login handoff (change password &amp; email right away)
-          </li>
-          <li>
-            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe4f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d91c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Zero Roblox 30% tax &amp; zero pending days
-          </li>
-          <li>
-            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe4f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d91c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Minimum order: 50K Robux
-          </li>
-        </ul>
-      </article>
-
-      <!-- Gamepass -->
-      <article class="card method-card">
-        <div class="method-art">
-          <img src="assets/method-gamepass.svg" alt="Gamepass ticket illustration" width="280" height="150" decoding="async" />
+          <img id="artGamepass" src="assets/method-gamepass.png" alt="Gamepass delivery anime illustration" loading="lazy" decoding="async" />
+          <span class="badge-pink method-art-badge" id="cardRateGamepass">$3.90 / 1K</span>
         </div>
         <div class="method-head">
           <h3>Gamepass</h3>
           <span class="badge-pink">30% Roblox Tax</span>
         </div>
         <p class="method-desc">
-          You create a Gamepass on your own Roblox experience and we buy it directly onto your main account.
+          Create a Gamepass on your own Roblox experience and we purchase it directly onto your main account.
         </p>
         <ul class="method-list">
           <li>
-            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe4f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d91c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe3f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d11773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             No group wait — works immediately on any account
           </li>
           <li>
-            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe4f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d91c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe3f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d11773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Roblox takes a 30% fee &amp; holds funds pending ~5–7 days
           </li>
           <li>
-            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe4f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d91c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Minimum order: 50K Robux
+            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe3f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d11773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Minimum order: <span class="dyn-min">50K</span> Robux
           </li>
         </ul>
+        <div class="btn-row">
+          <button type="button" class="btn-soft" data-select-method="gamepass" style="width:100%">Calculate Gamepass</button>
+        </div>
       </article>
 
-      <!-- Group Payouts -->
+      <!-- 2. Account -->
       <article class="card method-card">
         <div class="method-art">
-          <img src="assets/method-group.svg" alt="Group payout clubhouse illustration" width="280" height="150" decoding="async" />
+          <img id="artAccount" src="assets/method-account.png" alt="Account handoff anime illustration" loading="lazy" decoding="async" />
+          <span class="badge-pink method-art-badge" id="cardRateAccount">$3.90 / 1K</span>
+        </div>
+        <div class="method-head">
+          <h3>Account</h3>
+          <span class="badge-pink">Instant • 0% Tax</span>
+        </div>
+        <p class="method-desc">
+          Receive a pre-loaded Roblox account already holding your full Robux balance — zero waiting period.
+        </p>
+        <ul class="method-list">
+          <li>
+            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe3f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d11773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Full login handoff (change password &amp; email right away)
+          </li>
+          <li>
+            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe3f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d11773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Zero Roblox 30% tax &amp; zero pending days
+          </li>
+          <li>
+            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe3f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d11773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Minimum order: <span class="dyn-min">50K</span> Robux
+          </li>
+        </ul>
+        <div class="btn-row">
+          <button type="button" class="btn-soft" data-select-method="account" style="width:100%">Calculate Account</button>
+        </div>
+      </article>
+
+      <!-- 3. Group Payouts -->
+      <article class="card method-card">
+        <div class="method-art">
+          <img id="artGroup" src="assets/method-group.png" alt="Group payout anime illustration" loading="lazy" decoding="async" />
+          <span class="badge-premium method-art-badge" id="cardRateGroup">$6.00 / 1K</span>
         </div>
         <div class="method-head">
           <h3>Group Payouts</h3>
           <span class="badge-pink">0% Tax • 14D Rule</span>
         </div>
         <p class="method-desc">
-          Clean Robux paid straight from our game group funds with zero Roblox tax once eligible.
+          100% clean Robux paid straight from our game group funds with zero Roblox tax once eligible.
         </p>
         <ul class="method-list">
           <li>
-            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe4f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d91c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe3f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d11773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Join the group &amp; stay 14 days (Roblox eligibility rule)
           </li>
           <li>
-            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe4f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d91c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            100% clean payout from game revenue • Minimum: 50K R$
+            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe3f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d11773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Clean game revenue payout • Minimum: <span class="dyn-min">50K</span> R$
           </li>
         </ul>
         <div class="btn-row">
-          <a id="groupOpenBtn" class="btn-primary" href="https://www.roblox.com/communities/925992737/Sillycool-Studios#!" target="_blank" rel="noopener noreferrer">
-            Open Roblox Group
-          </a>
+          <a id="groupOpenBtn" class="btn-primary" href="https://www.roblox.com/communities/925992737/Sillycool-Studios#!" target="_blank" rel="noopener noreferrer">Open Group</a>
           <button type="button" id="groupCopyBtn" class="btn-soft">Copy Link</button>
         </div>
       </article>
     </section>
 
-    <!-- Bottom Row: MM + Payment -->
+    <!-- Trust Row: MM + Payment -->
     <div class="section-head" id="trust">
       <h2>Middlemen &amp; Payment</h2>
-      <span class="section-sub">Verified MM servers &amp; Crypto-only settlement • Minimum: 50K Robux</span>
+      <span class="section-sub">Verified MM servers &amp; Crypto-only settlement</span>
     </div>
 
     <section class="trust-grid">
@@ -1053,10 +2046,10 @@
       <div class="card">
         <div class="card-title-row">
           <h3 class="card-title">Accepted Middlemen</h3>
-          <span class="badge-pink">Halal / Jace / Astro Only</span>
+          <span class="badge-pink">Trusted MM Only</span>
         </div>
         <p class="method-desc">
-          Deals use only these three trusted Middleman servers. Click to open or copy the invite link.
+          All deals use only these verified Middleman servers. Click Join to open or Copy the invite link.
         </p>
         <div class="mm-list" id="mmList"></div>
       </div>
@@ -1068,29 +2061,326 @@
           <span class="badge-pink">Crypto Only</span>
         </div>
         <p class="method-desc">
-          All orders are settled via cryptocurrency for fast confirmation and zero chargebacks.
+          Orders are settled exclusively via cryptocurrency for instant confirmation and zero chargebacks.
         </p>
         <div class="crypto-pills" id="cryptoPills"></div>
         <ul class="method-list">
           <li>
-            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe4f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d91c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Rate: <span id="payRateInline">$3.90 / 1K</span> Robux
+            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe3f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d11773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Gamepass / Account: <strong id="payRateStd">$3.90 / 1K</strong> &nbsp;•&nbsp; Group Payout: <strong id="payRateGroup">$6.00 / 1K</strong>
           </li>
           <li>
-            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe4f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d91c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Minimum order: 50K Robux across all methods
+            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe3f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d11773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Minimum order: <span class="dyn-min">50K</span> Robux across all methods
           </li>
           <li>
-            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe4f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d91c79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="check-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#ffe3f2"/><path d="M6.5 10.3l2.3 2.3 4.7-5" stroke="#d11773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             No PayPal, cards, or gift cards accepted
           </li>
         </ul>
       </div>
     </section>
 
-    <footer class="footer-note">
-      <span id="footerBrand">Cookie Robux</span> • Clean Payout Robux from Game • Minimum Order: 50K Robux
+    <!-- Compact FAQ -->
+    <div class="section-head" id="faq">
+      <h2>Quick FAQ</h2>
+      <span class="section-sub">Everything you need to know before opening a ticket</span>
+    </div>
+
+    <section class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-q">Why is Group Payout $6.00 / 1K?</div>
+        <div class="faq-a">Group payouts deliver 100% clean Robux directly from game revenue with 0% Roblox tax straight to your main account, requiring a 14-day group membership.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How does Gamepass 30% tax work?</div>
+        <div class="faq-a">Roblox deducts 30% on Gamepass sales and holds funds pending for 5–7 days. Use the calculator above to see both your after-tax amount and the exact price to list your pass at.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do we start an order safely?</div>
+        <div class="faq-a">Pick your method &amp; amount in the calculator, click Copy Order Summary, and open a ticket in one of our accepted Middleman servers (Astro, Jace, or Halal MM).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are Account handoffs instant?</div>
+        <div class="faq-a">Yes — once crypto confirms with the Middleman, you receive full account credentials immediately so you can change the password and bind your own email right away.</div>
+      </div>
+    </section>
+
+    <!-- Footer with Discreet Admin Button -->
+    <footer class="footer-bar">
+      <div><span id="footerBrand">Cookie Robux</span> • Clean Payout Robux from Game • Min Order: <span class="dyn-min">50K</span> R$</div>
+      <button type="button" class="admin-trigger-btn" id="openAdminBtn" title="Open Admin Panel (Ctrl+Shift+A)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V7.5a4 4 0 1 1 8 0V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        Admin
+      </button>
     </footer>
+  </div>
+
+  <!-- ================= ADMIN MODAL ================= -->
+  <div class="modal-backdrop" id="adminBackdrop" aria-hidden="true">
+    <div class="admin-modal login-mode" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="admin-header">
+        <h3 id="adminModalTitle">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2.5" stroke="#d11773" stroke-width="2.2"/><path d="M8 11V7.5a4 4 0 1 1 8 0V11" stroke="#d11773" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span id="adminTitleText">Admin Authentication</span>
+        </h3>
+        <button type="button" class="icon-close-btn" id="closeAdminBtn" aria-label="Close">✕</button>
+      </div>
+
+      <!-- LOGIN VIEW (Always required on every reload — zero cookie/storage auth) -->
+      <div class="admin-body" id="adminLoginView">
+        <form class="login-box" id="adminLoginForm" autocomplete="off">
+          <p class="login-desc">Enter your administrator password to unlock live pricing, stock controls, and visitor analytics. Session locks automatically on page reload.</p>
+          <div class="field-group">
+            <label for="adminPwdInput">Admin Password</label>
+            <input type="password" id="adminPwdInput" class="inp" placeholder="Enter password..." autocomplete="new-password" required />
+          </div>
+          <div class="login-err" id="adminLoginErr">Incorrect password. Access denied.</div>
+          <button type="submit" class="btn-primary" style="width:100%; margin-top:4px;">Unlock Admin Panel</button>
+        </form>
+      </div>
+
+      <!-- UNLOCKED ADMIN DASHBOARD -->
+      <div id="adminDashView" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab-btn active" data-atab="pricing">Rates &amp; Stock</button>
+          <button type="button" class="admin-tab-btn" data-atab="store">Store &amp; Links</button>
+          <button type="button" class="admin-tab-btn" data-atab="analytics">Visitors &amp; World Map</button>
+          <button type="button" class="admin-tab-btn" data-atab="publish">Publish / Export</button>
+        </div>
+
+        <div class="admin-body">
+          <!-- TAB 1: RATES & STOCK -->
+          <div class="admin-pane active" data-apane="pricing">
+            <div class="admin-section-title">Individual Method Rates (USD / 1K Robux)</div>
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label for="admRateGamepass">Gamepass ($/1K)</label>
+                <input type="number" step="0.05" min="0" id="admRateGamepass" class="inp" />
+              </div>
+              <div class="field-group">
+                <label for="admRateAccount">Account ($/1K)</label>
+                <input type="number" step="0.05" min="0" id="admRateAccount" class="inp" />
+              </div>
+              <div class="field-group">
+                <label for="admRateGroup">Group Payout ($/1K)</label>
+                <input type="number" step="0.05" min="0" id="admRateGroup" class="inp" />
+              </div>
+            </div>
+
+            <div class="admin-section-title">Stock &amp; Calculator Limits</div>
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label for="admStockDisplay">Stock Label (e.g. 650K+)</label>
+                <input type="text" id="admStockDisplay" class="inp" />
+              </div>
+              <div class="field-group">
+                <label for="admStockMaxK">Slider Max (K)</label>
+                <input type="number" min="10" id="admStockMaxK" class="inp" />
+              </div>
+              <div class="field-group">
+                <label for="admMinOrderK">Minimum Order (K)</label>
+                <input type="number" min="1" id="admMinOrderK" class="inp" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label for="admStoreStatus">Store Status Mode</label>
+                <select id="admStoreStatus" class="sel">
+                  <option value="online">Online — Stock Available (Green)</option>
+                  <option value="limited">Limited — Low Stock (Amber)</option>
+                  <option value="offline">Offline — Restocking (Red)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="admStatusText">Status Badge Text</label>
+                <input type="text" id="admStatusText" class="inp" />
+              </div>
+            </div>
+
+            <div class="admin-section-title">Top Announcement Banner</div>
+            <div class="toggle-row">
+              <span style="font-size:0.86rem; font-weight:700;">Show Announcement Banner</span>
+              <input type="checkbox" id="admAnnounceEnabled" style="width:18px; height:18px; accent-color:var(--pink); cursor:pointer;" />
+            </div>
+            <div class="field-group">
+              <label for="admAnnounceText">Banner Text</label>
+              <input type="text" id="admAnnounceText" class="inp" />
+            </div>
+          </div>
+
+          <!-- TAB 2: STORE & LINKS -->
+          <div class="admin-pane" data-apane="store">
+            <div class="admin-section-title">Branding &amp; Roblox Group</div>
+            <div class="form-grid">
+              <div class="field-group">
+                <label for="admBrandName">Brand Name</label>
+                <input type="text" id="admBrandName" class="inp" />
+              </div>
+              <div class="field-group">
+                <label for="admSubtitle">Stock Subtitle</label>
+                <input type="text" id="admSubtitle" class="inp" />
+              </div>
+              <div class="field-group">
+                <label for="admGroupName">Roblox Group Name</label>
+                <input type="text" id="admGroupName" class="inp" />
+              </div>
+              <div class="field-group">
+                <label for="admGroupUrl">Roblox Group URL</label>
+                <input type="url" id="admGroupUrl" class="inp" />
+              </div>
+            </div>
+
+            <div class="admin-section-title">Anime Mascot Avatar</div>
+            <div class="form-grid">
+              <div class="field-group">
+                <label for="admMascotSrc">Mascot Image Path or URL</label>
+                <input type="text" id="admMascotSrc" class="inp" placeholder="assets/mascot.png" />
+              </div>
+              <div class="field-group">
+                <label for="admMascotFile">Or Upload New Image (Live Preview)</label>
+                <input type="file" id="admMascotFile" accept="image/*" class="inp" style="padding:6px 10px;" />
+              </div>
+            </div>
+
+            <div class="admin-section-title">Accepted Middlemen</div>
+            <div class="admin-mm-editor" id="admMmEditor"></div>
+            <button type="button" class="btn-soft btn-sm" id="admAddMmBtn">+ Add Middleman</button>
+
+            <div class="admin-section-title">Accepted Cryptocurrencies (Comma-separated)</div>
+            <div class="field-group">
+              <input type="text" id="admCryptos" class="inp" placeholder="USDT, LTC, SOL, BTC, ETH" />
+            </div>
+          </div>
+
+          <!-- TAB 3: VISITOR ANALYTICS & WORLD MAP (v4 GLOBAL SUITE) -->
+          <div class="admin-pane" data-apane="analytics">
+            <div class="sync-bar">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="sync-badge local" id="analyticsSyncBadge">Local Browser Mode</span>
+                <span id="analyticsSyncNote" style="color:var(--muted);">Add Cloudflare Worker URL in Publish tab for worldwide sync</span>
+              </div>
+              <button type="button" class="btn-soft btn-sm" id="refreshAnalyticsBtn">Refresh Live</button>
+            </div>
+
+            <div class="analytics-kpis">
+              <div class="kpi-card">
+                <div class="kpi-num" id="kpiTotalVisits">0</div>
+                <div class="kpi-lbl">Total Visits</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-num" id="kpiUniqueVisitors">0</div>
+                <div class="kpi-lbl">Unique Visitors</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-num" id="kpiTodayVisits">0</div>
+                <div class="kpi-lbl">Visits Today</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-num" id="kpiCountries">0</div>
+                <div class="kpi-lbl">Countries</div>
+              </div>
+            </div>
+
+            <div class="map-shell" id="worldMapShell">
+              <div class="map-tooltip" id="mapTooltip"></div>
+              <div id="worldMapContainer" style="min-height:230px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-weight:700; font-size:0.86rem;">
+                Loading interactive world map...
+              </div>
+              <div class="map-legend">
+                <span>Hover any country to inspect visits &amp; conversion</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#f7dce9;margin-right:4px;"></span>0 &nbsp; <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#ff8cc6;margin-right:4px;"></span>Low &nbsp; <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#d11773;margin-right:4px;"></span>High</span>
+              </div>
+            </div>
+
+            <!-- Sparkline + Device/Browser Breakdown -->
+            <div class="an-grid-2">
+              <div class="an-panel">
+                <div class="an-panel-head">
+                  <span class="an-panel-title">Traffic Trend</span>
+                  <div class="range-pills">
+                    <button type="button" class="range-pill active" data-spark-days="7">7D</button>
+                    <button type="button" class="range-pill" data-spark-days="30">30D</button>
+                  </div>
+                </div>
+                <div class="sparkline-box" id="sparklineBox"></div>
+              </div>
+
+              <div class="an-panel">
+                <div class="an-panel-head">
+                  <span class="an-panel-title">Device &amp; Browser Breakdown</span>
+                </div>
+                <div class="country-table" id="deviceBreakdown" style="margin-bottom:8px;"></div>
+                <div class="country-table" id="browserBreakdown" style="margin-bottom:0;"></div>
+              </div>
+            </div>
+
+            <!-- Calculator Demand Heatmap -->
+            <div class="an-panel" style="margin-bottom:16px;">
+              <div class="an-panel-head">
+                <span class="an-panel-title">Calculator Demand Heatmap</span>
+                <span style="font-size:0.74rem; color:var(--muted); font-weight:700;">What buyers test most</span>
+              </div>
+              <div class="demand-insight" id="demandInsight">Waiting for calculator activity...</div>
+              <div class="country-table" id="demandMethodBars" style="margin-bottom:8px;"></div>
+              <div class="heatmap-grid" id="demandBucketGrid"></div>
+            </div>
+
+            <!-- Click & Conversion Tracker + Live Visitor Feed -->
+            <div class="an-grid-2">
+              <div class="an-panel">
+                <div class="an-panel-head">
+                  <span class="an-panel-title">Click &amp; Conversion Tracker</span>
+                </div>
+                <div class="click-grid" id="clickSummaryGrid"></div>
+                <div class="country-table" id="mmClickBars" style="margin-bottom:0;"></div>
+              </div>
+
+              <div class="an-panel">
+                <div class="an-panel-head">
+                  <span class="an-panel-title">Live Visitor Traffic Feed</span>
+                  <span style="font-size:0.74rem; color:var(--muted); font-weight:700;">Country • Device • Browser</span>
+                </div>
+                <div class="feed-list" id="liveFeedList"></div>
+              </div>
+            </div>
+
+            <div class="admin-section-title">Top Countries &amp; Conversion Rate</div>
+            <div class="country-table" id="countryTable"></div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              <span style="font-size:0.78rem; color:var(--muted); font-weight:600;">Conversion % = (MM + Group + Copy Order clicks) / visits per country.</span>
+              <button type="button" class="btn-soft btn-sm" id="clearAnalyticsBtn">Clear Analytics Data</button>
+            </div>
+          </div>
+
+          <!-- TAB 4: PUBLISH / EXPORT -->
+          <div class="admin-pane" data-apane="publish">
+            <div class="admin-section-title">Save &amp; Go Live Worldwide</div>
+            <p style="font-size:0.86rem; color:var(--muted); font-weight:600; margin-bottom:14px;">
+              Clicking <strong>Apply Live Changes</strong> updates the site immediately in your browser. To make your new rates, stock, and settings live for <strong>every visitor worldwide</strong> on GitHub / Cloudflare Pages, click <strong>Download config.js</strong> and replace <code>config.js</code> in your repository.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+              <button type="button" class="btn-primary btn-sm" id="downloadConfigBtn">Download config.js</button>
+              <button type="button" class="btn-soft btn-sm" id="copyConfigBtn">Copy config.js Code</button>
+              <button type="button" class="btn-soft btn-sm" id="resetDefaultsBtn" style="color:var(--rose-err); border-color:var(--rose-err);">Reset to Defaults</button>
+            </div>
+            <div class="field-group">
+              <label for="admAnalyticsEndpoint">Optional Global Analytics Webhook / Endpoint URL</label>
+              <input type="url" id="admAnalyticsEndpoint" class="inp" placeholder="https://your-worker.workers.dev/analytics (optional)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-footer">
+          <button type="button" class="btn-soft btn-sm" id="lockAdminBtn">Lock Admin</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-primary btn-sm" id="applyAdminBtn">Apply Live Changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
@@ -1098,46 +2388,63 @@
   <script src="config.js"></script>
   <script>
     (function () {
-      const cfg = window.SITE_CONFIG || {
+      const $ = (id) => document.getElementById(id);
+
+      // Default config fallback
+      const BASE_CFG = JSON.parse(JSON.stringify(window.SITE_CONFIG || {
         brandName: "Cookie Robux",
-        subtitle: "Clean payout Robux from game",
-        isOnline: true,
+        subtitle: "Clean payout Robux from game revenue",
+        announcementEnabled: true,
+        announcementText: "650K+ Clean Robux in Stock • Instant Account & Gamepass Delivery • Group Payouts $6.00/1K",
+        storeStatus: "online",
         statusText: "Stock Available",
         stockDisplay: "650K+",
         stockMaxK: 650,
-        ratePer1K: 3.9,
         sliderMinK: 10,
         minOrderK: 50,
         defaultOrderK: 50,
+        rates: { gamepass: 3.90, account: 3.90, group: 6.00 },
+        mascotSrc: "assets/mascot.png",
+        groupName: "Sillycool Studios",
         groupUrl: "https://www.roblox.com/communities/925992737/Sillycool-Studios#!",
         middlemen: [
           { name: "Astro MM", handle: "discord.gg/astromm", url: "https://discord.gg/astromm" },
           { name: "Jace MM", handle: "discord.gg/jace", url: "https://discord.gg/jace" },
           { name: "Halal MM", handle: "discord.gg/Fdeppp4N8y", url: "https://discord.gg/Fdeppp4N8y" }
         ],
-        cryptos: ["USDT", "LTC", "SOL", "BTC", "ETH"]
+        cryptos: ["USDT", "LTC", "SOL", "BTC", "ETH"],
+        analyticsEndpoint: ""
+      }));
+
+      // Load local admin preview overrides (NOTE: never stores admin password or login state!)
+      const CFG_STORAGE_KEY = "cookie_robux_cfg_v2";
+      function loadConfig() {
+        try {
+          const saved = localStorage.getItem(CFG_STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            return {
+              ...BASE_CFG,
+              ...parsed,
+              rates: { ...BASE_CFG.rates, ...(parsed.rates || {}) }
+            };
+          }
+        } catch (_) {}
+        return JSON.parse(JSON.stringify(BASE_CFG));
+      }
+
+      let cfg = loadConfig();
+
+      // Method metadata (EXACT ORDER: gamepass -> account -> group)
+      const METHOD_LABELS = {
+        gamepass: "Gamepass",
+        account: "Account",
+        group: "Group Payout"
       };
 
-      const $ = (id) => document.getElementById(id);
-
-      // Apply config text
-      document.title = cfg.brandName;
-      $("brandTitle").textContent = cfg.brandName;
-      $("footerBrand").textContent = cfg.brandName;
-      $("stockDisplay").textContent = cfg.stockDisplay;
-      $("rateDisplay").textContent = "$" + cfg.ratePer1K.toFixed(2) + " / 1K";
-      $("rateBadge").textContent = "$" + cfg.ratePer1K.toFixed(2) + " / 1K";
-      $("payRateInline").textContent = "$" + cfg.ratePer1K.toFixed(2) + " / 1K";
-      $("statusText").textContent = cfg.statusText;
-      $("stockSubtitle").textContent = cfg.subtitle + " • Minimum order: " + cfg.minOrderK + "K R$";
-      $("navMinPill").textContent = "Minimum: " + cfg.minOrderK + "K Robux";
-      $("calcMinNote").textContent = "Minimum order for all methods is " + cfg.minOrderK + "K Robux.";
-      $("minErrorText").textContent = "Minimum order is " + cfg.minOrderK + "K Robux. Please select " + cfg.minOrderK + "K or higher.";
-
-      // Group links (Delivery card + Calculator Group tab)
-      $("groupOpenBtn").href = cfg.groupUrl;
-      $("calcGroupOpenBtn").href = cfg.groupUrl;
-      if (cfg.groupName) $("calcGroupName").textContent = cfg.groupName;
+      let currentMethod = "gamepass";
+      let currentRobux = (cfg.defaultOrderK || 50) * 1000;
+      let selectedCrypto = (cfg.cryptos && cfg.cryptos[0]) || "USDT";
 
       // Toast helper
       let toastTimer = null;
@@ -1146,7 +2453,7 @@
         t.textContent = msg;
         t.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => t.classList.remove("show"), 1900);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
       }
 
       function copyText(text, label) {
@@ -1163,96 +2470,190 @@
         }
       }
 
-      $("groupCopyBtn").addEventListener("click", () => copyText(cfg.groupUrl, "Group link"));
-      $("calcGroupCopyBtn").addEventListener("click", () => copyText(cfg.groupUrl, "Group link"));
+      function getMethodRate(method) {
+        const r = cfg.rates || { gamepass: 3.9, account: 3.9, group: 6.0 };
+        return Number(r[method] ?? 3.9);
+      }
 
-      // Render Middlemen rows
-      const mmList = $("mmList");
-      mmList.innerHTML = "";
-      (cfg.middlemen || []).forEach((mm) => {
-        const row = document.createElement("div");
-        row.className = "mm-row";
+      // Apply full site config to DOM
+      function renderSite() {
+        document.title = cfg.brandName;
+        $("brandTitle").textContent = cfg.brandName;
+        $("footerBrand").textContent = cfg.brandName;
 
-        const info = document.createElement("div");
-        info.className = "mm-info";
-        const nameEl = document.createElement("span");
-        nameEl.className = "mm-name";
-        nameEl.textContent = mm.name;
-        const handleEl = document.createElement("span");
-        handleEl.className = "mm-handle";
-        handleEl.textContent = mm.handle;
-        info.appendChild(nameEl);
-        info.appendChild(handleEl);
+        // Announcement banner
+        const bar = $("announceBar");
+        bar.classList.toggle("hidden", !cfg.announcementEnabled || !cfg.announcementText);
+        $("announceText").textContent = cfg.announcementText || "";
 
-        const acts = document.createElement("div");
-        acts.className = "mm-actions";
-        const openA = document.createElement("a");
-        openA.className = "btn-primary btn-sm";
-        openA.href = mm.url;
-        openA.target = "_blank";
-        openA.rel = "noopener noreferrer";
-        openA.textContent = "Join";
+        // Status pill
+        const statusPill = $("statusPill");
+        statusPill.className = "status-pill" + (cfg.storeStatus === "limited" ? " limited" : cfg.storeStatus === "offline" ? " offline" : "");
+        $("statusText").textContent = cfg.statusText || "Stock Available";
 
-        const copyB = document.createElement("button");
-        copyB.type = "button";
-        copyB.className = "btn-soft btn-sm";
-        copyB.textContent = "Copy";
-        copyB.addEventListener("click", () => copyText(mm.url, mm.name + " link"));
+        // Stock & Min labels
+        $("stockDisplay").textContent = cfg.stockDisplay;
+        $("stockSubtitle").textContent = cfg.subtitle + " • Minimum order: " + cfg.minOrderK + "K R$";
+        $("navMinPill").textContent = "Min: " + cfg.minOrderK + "K R$";
+        $("methodsMinText").textContent = cfg.minOrderK + "K";
+        $("calcMinNote").textContent = "Minimum order for all methods is " + cfg.minOrderK + "K Robux.";
+        $("minErrorText").textContent = "Minimum order is " + cfg.minOrderK + "K Robux. Please enter " + (cfg.minOrderK * 1000).toLocaleString("en-US") + " or higher.";
+        document.querySelectorAll(".dyn-min").forEach((el) => { el.textContent = cfg.minOrderK + "K"; });
 
-        acts.appendChild(openA);
-        acts.appendChild(copyB);
+        // Individual Rate chips on tabs & cards
+        const rG = getMethodRate("gamepass");
+        const rA = getMethodRate("account");
+        const rGr = getMethodRate("group");
+        $("tabRateGamepass").textContent = "$" + rG.toFixed(2);
+        $("tabRateAccount").textContent = "$" + rA.toFixed(2);
+        $("tabRateGroup").textContent = "$" + rGr.toFixed(2);
+        $("cardRateGamepass").textContent = "$" + rG.toFixed(2) + " / 1K";
+        $("cardRateAccount").textContent = "$" + rA.toFixed(2) + " / 1K";
+        $("cardRateGroup").textContent = "$" + rGr.toFixed(2) + " / 1K";
+        $("payRateStd").textContent = "$" + rG.toFixed(2) + " / 1K";
+        $("payRateGroup").textContent = "$" + rGr.toFixed(2) + " / 1K";
+        $("cmpRateGamepass").textContent = "$" + rG.toFixed(2) + " / 1K";
+        $("cmpRateAccount").textContent = "$" + rA.toFixed(2) + " / 1K";
+        $("cmpRateGroup").textContent = "$" + rGr.toFixed(2) + " / 1K";
+        if (cfg.methodArt) {
+          if (cfg.methodArt.gamepass) $("artGamepass").src = cfg.methodArt.gamepass;
+          if (cfg.methodArt.account) $("artAccount").src = cfg.methodArt.account;
+          if (cfg.methodArt.group) $("artGroup").src = cfg.methodArt.group;
+        }
 
-        row.appendChild(info);
-        row.appendChild(acts);
-        mmList.appendChild(row);
-      });
+        // Mascot image
+        const mascotImg = $("mascotImg");
+        const mascotFallback = $("mascotFallback");
+        mascotImg.style.display = "block";
+        mascotFallback.style.display = "none";
+        mascotImg.src = cfg.mascotSrc || "assets/mascot.png";
+        mascotImg.onerror = () => {
+          mascotImg.style.display = "none";
+          mascotFallback.style.display = "flex";
+        };
 
-      // Render Cryptos
-      const cryptoPills = $("cryptoPills");
-      cryptoPills.innerHTML = "";
-      (cfg.cryptos || []).forEach((coin) => {
-        const span = document.createElement("span");
-        span.className = "crypto-pill";
-        span.textContent = coin;
-        cryptoPills.appendChild(span);
-      });
+        // Group links
+        $("groupOpenBtn").href = cfg.groupUrl;
+        $("calcGroupOpenBtn").href = cfg.groupUrl;
+        $("calcGroupName").textContent = cfg.groupName || "Roblox Group";
 
-      // Calculator Logic (Lightweight, Zero Reflow Lag)
+        // Slider bounds
+        const slider = $("robuxSlider");
+        slider.min = String(cfg.sliderMinK);
+        slider.max = String(cfg.stockMaxK);
+        $("scaleMin").textContent = cfg.sliderMinK + "K";
+        $("scaleMinOrder").textContent = "Min Order: " + cfg.minOrderK + "K";
+        $("scaleMax").textContent = cfg.stockMaxK + "K";
+
+        // Middlemen list
+        const mmList = $("mmList");
+        mmList.innerHTML = "";
+        (cfg.middlemen || []).forEach((mm) => {
+          const row = document.createElement("div");
+          row.className = "mm-row";
+          row.innerHTML = `
+            <div class="mm-info">
+              <span class="mm-name"></span>
+              <span class="mm-handle"></span>
+            </div>
+            <div class="mm-actions">
+              <a class="btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Join</a>
+              <button type="button" class="btn-soft btn-sm">Copy</button>
+            </div>
+          `;
+          row.querySelector(".mm-name").textContent = mm.name;
+          row.querySelector(".mm-handle").textContent = mm.handle;
+          row.querySelector("a").href = mm.url;
+          row.querySelector("a").addEventListener("click", () => trackClick("mm", mm.name));
+          row.querySelector("button").addEventListener("click", () => {
+            trackClick("mm", mm.name);
+            copyText(mm.url, mm.name + " link");
+          });
+          mmList.appendChild(row);
+        });
+
+        // Crypto pills & mini selector
+        const cryptoPills = $("cryptoPills");
+        const calcCryptoSelect = $("calcCryptoSelect");
+        cryptoPills.innerHTML = "";
+        calcCryptoSelect.innerHTML = "";
+        const coins = cfg.cryptos || ["USDT"];
+        if (!coins.includes(selectedCrypto)) selectedCrypto = coins[0] || "USDT";
+        coins.forEach((coin) => {
+          const pill = document.createElement("span");
+          pill.className = "crypto-pill";
+          pill.textContent = coin;
+          cryptoPills.appendChild(pill);
+
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "crypto-chip-btn" + (coin === selectedCrypto ? " active" : "");
+          chip.textContent = coin;
+          chip.addEventListener("click", () => {
+            selectedCrypto = coin;
+            calcCryptoSelect.querySelectorAll(".crypto-chip-btn").forEach((b) => b.classList.toggle("active", b === chip));
+          });
+          calcCryptoSelect.appendChild(chip);
+        });
+
+        updateCalc(true);
+      }
+
+      // Calculator Logic
       const slider = $("robuxSlider");
       const amountInput = $("amountDisplay");
-      slider.min = String(cfg.sliderMinK);
-      slider.max = String(cfg.stockMaxK);
-      slider.value = String(cfg.defaultOrderK);
-      $("scaleMin").textContent = cfg.sliderMinK + "K";
-      $("scaleMinOrder").textContent = "Min Order: " + cfg.minOrderK + "K";
-      $("scaleMax").textContent = cfg.stockMaxK + "K";
-
-      let currentMethod = "account";
-      let currentRobux = cfg.defaultOrderK * 1000;
       const tabBtns = document.querySelectorAll(".seg-btn");
       const presetBtns = document.querySelectorAll(".preset-btn");
+
+      function selectMethod(method) {
+        currentMethod = method;
+        tabBtns.forEach((b) => {
+          const active = b.dataset.method === method;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        updateCalc(false);
+      }
 
       function updateCalc(syncInput) {
         const robux = Math.max(0, currentRobux);
         const k = robux / 1000;
-        const usd = k * cfg.ratePer1K;
+        const rate = getMethodRate(currentMethod);
+        const usd = k * rate;
         const belowMin = k < cfg.minOrderK;
+        const methodName = METHOD_LABELS[currentMethod] || "Gamepass";
 
         if (syncInput && document.activeElement !== amountInput) {
           amountInput.value = String(robux);
         }
+
+        // Dynamic Rate Updates EVERYWHERE (Top navbar + Calculator Badge + Stock Card)
+        const rateStr = "$" + rate.toFixed(2) + " / 1K";
+        $("navRatePill").textContent = methodName + ": " + rateStr;
+        $("rateBadge").textContent = rateStr;
+        $("rateBadge").className = currentMethod === "group" ? "badge-premium" : "badge-pink";
+        $("rateDisplay").textContent = rateStr;
+        $("rateMethodLabel").textContent = methodName + " Rate";
+        $("priceSubLabel").textContent = "Estimated Price ($" + rate.toFixed(2) + "/1K)";
+
         $("priceDisplay").textContent = belowMin ? "Min " + cfg.minOrderK + "K" : "$" + usd.toFixed(2);
         $("minError").classList.toggle("show", belowMin);
 
-        // Update preset active state
         presetBtns.forEach((btn) => {
           btn.classList.toggle("active", Number(btn.dataset.k) === k);
         });
 
-        // Show group join link bar when Group Payout is selected
         $("calcGroupBar").classList.toggle("show", currentMethod === "group");
 
-        // Update breakdown boxes
+        // Sync Side-by-Side Comparison Table live totals & active row
+        $("cmpAmountLabel").textContent = robux.toLocaleString("en-US") + " R$";
+        $("cmpEstGamepass").textContent = belowMin ? "Min " + cfg.minOrderK + "K" : "$" + (k * getMethodRate("gamepass")).toFixed(2);
+        $("cmpEstAccount").textContent = belowMin ? "Min " + cfg.minOrderK + "K" : "$" + (k * getMethodRate("account")).toFixed(2);
+        $("cmpEstGroup").textContent = belowMin ? "Min " + cfg.minOrderK + "K" : "$" + (k * getMethodRate("group")).toFixed(2);
+        document.querySelectorAll(".compare-row").forEach((tr) => {
+          tr.classList.toggle("active", tr.dataset.cmpMethod === currentMethod);
+        });
+
         if (currentMethod === "gamepass") {
           const afterTax = Math.round(robux * 0.7);
           const listAt = Math.ceil(robux / 0.7);
@@ -1271,13 +2672,13 @@
           $("box2Label").textContent = "Delivery Speed";
           $("box2Val").textContent = "Instant Account Handoff";
         }
+        scheduleCalcDemand(currentMethod, robux);
       }
 
+      // Manual number-only input
       amountInput.addEventListener("input", () => {
         const digitsOnly = amountInput.value.replace(/\D+/g, "");
-        if (amountInput.value !== digitsOnly) {
-          amountInput.value = digitsOnly;
-        }
+        if (amountInput.value !== digitsOnly) amountInput.value = digitsOnly;
         currentRobux = digitsOnly === "" ? 0 : Number(digitsOnly);
         const clampedK = Math.min(cfg.stockMaxK, Math.max(cfg.sliderMinK, Math.round(currentRobux / 1000)));
         slider.value = String(clampedK);
@@ -1305,17 +2706,7 @@
         updateCalc(false);
       }, { passive: true });
 
-      tabBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          currentMethod = btn.dataset.method;
-          tabBtns.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle("active", active);
-            b.setAttribute("aria-selected", active ? "true" : "false");
-          });
-          updateCalc(false);
-        });
-      });
+      tabBtns.forEach((btn) => btn.addEventListener("click", () => selectMethod(btn.dataset.method)));
 
       presetBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1327,7 +2718,773 @@
         });
       });
 
-      updateCalc(true);
+      document.querySelectorAll("[data-select-method]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectMethod(btn.dataset.selectMethod);
+          $("calculator").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.querySelectorAll(".compare-row").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          selectMethod(tr.dataset.cmpMethod);
+        });
+      });
+
+      $("groupOpenBtn").addEventListener("click", () => trackClick("group", "Open Group"));
+      $("calcGroupOpenBtn").addEventListener("click", () => trackClick("group", "Join Group"));
+      $("groupCopyBtn").addEventListener("click", () => {
+        trackClick("group", "Copy Group");
+        copyText(cfg.groupUrl, "Group link");
+      });
+      $("calcGroupCopyBtn").addEventListener("click", () => {
+        trackClick("group", "Copy Group");
+        copyText(cfg.groupUrl, "Group link");
+      });
+
+      $("copyOrderBtn").addEventListener("click", () => {
+        trackClick("copyOrder", "Copy Order");
+        const rate = getMethodRate(currentMethod);
+        const usd = ((currentRobux / 1000) * rate).toFixed(2);
+        const mLabel = METHOD_LABELS[currentMethod];
+        const extra = currentMethod === "gamepass"
+          ? `\n• After 30% Tax: ${Math.round(currentRobux * 0.7).toLocaleString("en-US")} R$ (List Pass At: ${Math.ceil(currentRobux / 0.7).toLocaleString("en-US")} R$)`
+          : `\n• Tax: 0% (${currentMethod === "group" ? "14D Group Rule" : "Instant Account Handoff"})`;
+        const summary = `**${cfg.brandName} Order**\n• Method: ${mLabel} ($${rate.toFixed(2)}/1K)\n• Amount: ${currentRobux.toLocaleString("en-US")} R$\n• Total: $${usd} (${selectedCrypto})${extra}`;
+        copyText(summary, "Order summary");
+      });
+
+      // ================= VISITOR ANALYTICS v4 (Global Worker + Local Fallback) =================
+      const ANALYTICS_KEY = "cookie_robux_analytics_v4";
+      const VISITOR_ID_KEY = "cookie_robux_vid_v4";
+      let currentGeo = { code: "UN", name: "Unknown" };
+      let sparkDays = 7;
+      let calcDemandTimer = null;
+      let lastTrackedCalcKey = "";
+
+      function emptyAnalytics() {
+        return {
+          total: 0,
+          uniqueIds: [],
+          byDate: {},
+          countries: {},
+          devices: { Desktop: 0, Mobile: 0 },
+          browsers: {},
+          recent: [],
+          calcDemand: {
+            methods: { gamepass: 0, account: 0, group: 0 },
+            buckets: { "<50K": 0, "50K-99K": 0, "100K-199K": 0, "200K-349K": 0, "350K+": 0 },
+            combos: {}
+          },
+          clicks: {
+            mm: {},
+            group: 0,
+            copyOrder: 0,
+            byCountry: {}
+          }
+        };
+      }
+
+      function normalizeAnalytics(raw) {
+        const base = emptyAnalytics();
+        if (!raw || typeof raw !== "object") return base;
+        return {
+          ...base,
+          ...raw,
+          devices: { ...base.devices, ...(raw.devices || {}) },
+          browsers: { ...(raw.browsers || {}) },
+          calcDemand: {
+            methods: { ...base.calcDemand.methods, ...((raw.calcDemand && raw.calcDemand.methods) || {}) },
+            buckets: { ...base.calcDemand.buckets, ...((raw.calcDemand && raw.calcDemand.buckets) || {}) },
+            combos: { ...((raw.calcDemand && raw.calcDemand.combos) || {}) }
+          },
+          clicks: {
+            mm: { ...((raw.clicks && raw.clicks.mm) || {}) },
+            group: (raw.clicks && raw.clicks.group) || 0,
+            copyOrder: (raw.clicks && raw.clicks.copyOrder) || 0,
+            byCountry: { ...((raw.clicks && raw.clicks.byCountry) || {}) }
+          }
+        };
+      }
+
+      function getLocalAnalytics() {
+        try {
+          return normalizeAnalytics(JSON.parse(localStorage.getItem(ANALYTICS_KEY)));
+        } catch (_) {
+          return emptyAnalytics();
+        }
+      }
+
+      function saveLocalAnalytics(data) {
+        try { localStorage.setItem(ANALYTICS_KEY, JSON.stringify(data)); } catch (_) {}
+      }
+
+      function getWorkerBase() {
+        return (cfg.analyticsEndpoint || "").trim().replace(/\/+$/, "");
+      }
+
+      function detectDeviceAndBrowser() {
+        const ua = navigator.userAgent || "";
+        const device = /Mobi|Android|iPhone|iPad|iPod/i.test(ua) ? "Mobile" : "Desktop";
+        let browser = "Other";
+        if (/Edg\//i.test(ua)) browser = "Edge";
+        else if (/OPR\/|Opera/i.test(ua)) browser = "Opera";
+        else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) browser = "Chrome";
+        else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = "Safari";
+        else if (/Firefox\//i.test(ua)) browser = "Firefox";
+        return { device, browser };
+      }
+
+      function getAmountBucket(robux) {
+        const k = robux / 1000;
+        if (k < 50) return "<50K";
+        if (k < 100) return "50K-99K";
+        if (k < 200) return "100K-199K";
+        if (k < 350) return "200K-349K";
+        return "350K+";
+      }
+
+      function countryFlag(code) {
+        if (!code || code.length !== 2 || code === "UN") return "🌐";
+        return String.fromCodePoint(...[...code.toUpperCase()].map((c) => 127397 + c.charCodeAt(0)));
+      }
+
+      function timeAgo(iso) {
+        const diff = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+        if (diff < 60) return "Just now";
+        if (diff < 3600) return Math.floor(diff / 60) + "m ago";
+        if (diff < 86400) return Math.floor(diff / 3600) + "h ago";
+        return Math.floor(diff / 86400) + "d ago";
+      }
+
+      async function detectCountry() {
+        try {
+          const r = await fetch("https://ipwho.is/?fields=success,country,country_code", { cache: "no-store" });
+          if (r.ok) {
+            const j = await r.json();
+            if (j && j.success && j.country_code) return { code: j.country_code.toUpperCase(), name: j.country || j.country_code };
+          }
+        } catch (_) {}
+        try {
+          const r2 = await fetch("https://get.geojs.io/v1/ip/country.json", { cache: "no-store" });
+          if (r2.ok) {
+            const j2 = await r2.json();
+            if (j2 && j2.country) return { code: j2.country.toUpperCase(), name: j2.name || j2.country };
+          }
+        } catch (_) {}
+        return { code: "UN", name: "Unknown" };
+      }
+
+      function sendToWorker(payload) {
+        const base = getWorkerBase();
+        if (!base) return;
+        fetch(base + "/track", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(() => {});
+      }
+
+      async function recordVisit() {
+        const data = getLocalAnalytics();
+        let vid = localStorage.getItem(VISITOR_ID_KEY);
+        if (!vid) {
+          vid = "v_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+          localStorage.setItem(VISITOR_ID_KEY, vid);
+        }
+        const today = new Date().toISOString().slice(0, 10);
+        const { device, browser } = detectDeviceAndBrowser();
+        const geo = await detectCountry();
+        currentGeo = geo;
+
+        data.total = (data.total || 0) + 1;
+        if (!data.uniqueIds.includes(vid)) data.uniqueIds.push(vid);
+        data.byDate[today] = (data.byDate[today] || 0) + 1;
+        if (!data.countries[geo.code]) data.countries[geo.code] = { name: geo.name, count: 0 };
+        data.countries[geo.code].count += 1;
+        data.devices[device] = (data.devices[device] || 0) + 1;
+        data.browsers[browser] = (data.browsers[browser] || 0) + 1;
+        data.recent.unshift({ ts: new Date().toISOString(), code: geo.code, name: geo.name, device, browser });
+        data.recent = data.recent.slice(0, 40);
+        saveLocalAnalytics(data);
+
+        sendToWorker({ type: "visit", vid, countryCode: geo.code, countryName: geo.name, device, browser });
+      }
+
+      function scheduleCalcDemand(method, robux) {
+        if (!robux || robux <= 0) return;
+        const bucket = getAmountBucket(robux);
+        const key = `${method}:${bucket}`;
+        if (key === lastTrackedCalcKey) return;
+        clearTimeout(calcDemandTimer);
+        calcDemandTimer = setTimeout(() => {
+          lastTrackedCalcKey = key;
+          const data = getLocalAnalytics();
+          data.calcDemand.methods[method] = (data.calcDemand.methods[method] || 0) + 1;
+          data.calcDemand.buckets[bucket] = (data.calcDemand.buckets[bucket] || 0) + 1;
+          const comboKey = `${bucket} ${method}`;
+          data.calcDemand.combos[comboKey] = (data.calcDemand.combos[comboKey] || 0) + 1;
+          saveLocalAnalytics(data);
+          sendToWorker({ type: "calc", method, bucket, countryCode: currentGeo.code });
+        }, 1200);
+      }
+
+      function trackClick(kind, label) {
+        const data = getLocalAnalytics();
+        if (kind === "mm") {
+          data.clicks.mm[label] = (data.clicks.mm[label] || 0) + 1;
+        } else if (kind === "group") {
+          data.clicks.group = (data.clicks.group || 0) + 1;
+        } else if (kind === "copyOrder") {
+          data.clicks.copyOrder = (data.clicks.copyOrder || 0) + 1;
+        }
+        data.clicks.byCountry[currentGeo.code] = (data.clicks.byCountry[currentGeo.code] || 0) + 1;
+        saveLocalAnalytics(data);
+        sendToWorker({ type: "click", kind, label, countryCode: currentGeo.code });
+      }
+
+      async function fetchAnalyticsData() {
+        const base = getWorkerBase();
+        const badge = $("analyticsSyncBadge");
+        const note = $("analyticsSyncNote");
+        if (base && adminUnlocked) {
+          try {
+            const resp = await fetch(base + "/stats", {
+              headers: { "X-Admin-Pass": ADMIN_PASS_HASH },
+              cache: "no-store"
+            });
+            if (resp.ok) {
+              const globalData = normalizeAnalytics(await resp.json());
+              badge.className = "sync-badge global";
+              badge.textContent = "Global Worker Sync Live";
+              note.textContent = base;
+              return globalData;
+            }
+          } catch (_) {}
+          badge.className = "sync-badge local";
+          badge.textContent = "Worker Unreachable (Local Fallback)";
+          note.textContent = "Check Worker URL & ANALYTICS_KV binding";
+          return getLocalAnalytics();
+        }
+        badge.className = "sync-badge local";
+        badge.textContent = "Local Browser Mode";
+        note.textContent = "Add Cloudflare Worker URL in Publish tab for worldwide sync";
+        return getLocalAnalytics();
+      }
+
+      // ================= ADMIN PANEL (STRICT IN-MEMORY AUTH ONLY) =================
+      // NEVER persisted to cookies, localStorage, or sessionStorage.
+      // Page reload ALWAYS resets adminUnlocked = false.
+      let adminUnlocked = false;
+      const ADMIN_PASS_HASH = "Mango@1234";
+
+      const backdrop = $("adminBackdrop");
+      const modal = $("adminModal");
+      const loginView = $("adminLoginView");
+      const dashView = $("adminDashView");
+      const pwdInput = $("adminPwdInput");
+      const loginErr = $("adminLoginErr");
+
+      function openAdminModal() {
+        backdrop.classList.add("open");
+        backdrop.setAttribute("aria-hidden", "false");
+        loginErr.classList.remove("show");
+        pwdInput.value = "";
+        if (adminUnlocked) {
+          showAdminDash();
+        } else {
+          modal.classList.add("login-mode");
+          $("adminTitleText").textContent = "Admin Authentication";
+          loginView.style.display = "block";
+          dashView.style.display = "none";
+          setTimeout(() => pwdInput.focus(), 40);
+        }
+      }
+
+      function closeAdminModal() {
+        backdrop.classList.remove("open");
+        backdrop.setAttribute("aria-hidden", "true");
+        pwdInput.value = "";
+      }
+
+      function lockAdmin() {
+        adminUnlocked = false;
+        pwdInput.value = "";
+        closeAdminModal();
+        showToast("Admin locked");
+      }
+
+      function showAdminDash() {
+        modal.classList.remove("login-mode");
+        $("adminTitleText").textContent = "Cookie Robux — Admin Control Panel";
+        loginView.style.display = "none";
+        dashView.style.display = "flex";
+        populateAdminFields();
+        renderAnalyticsUI();
+      }
+
+      $("openAdminBtn").addEventListener("click", openAdminModal);
+      $("closeAdminBtn").addEventListener("click", closeAdminModal);
+      $("lockAdminBtn").addEventListener("click", lockAdmin);
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeAdminModal(); });
+
+      // Keyboard shortcut Ctrl+Shift+A
+      document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+          e.preventDefault();
+          openAdminModal();
+        }
+        if (e.key === "Escape" && backdrop.classList.contains("open")) closeAdminModal();
+      });
+
+      $("adminLoginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (pwdInput.value === ADMIN_PASS_HASH) {
+          adminUnlocked = true;
+          pwdInput.value = "";
+          loginErr.classList.remove("show");
+          showAdminDash();
+          showToast("Admin unlocked");
+        } else {
+          loginErr.classList.add("show");
+          pwdInput.value = "";
+          pwdInput.focus();
+        }
+      });
+
+      // Admin tabs switching
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.atab;
+          document.querySelectorAll(".admin-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".admin-pane").forEach((p) => p.classList.toggle("active", p.dataset.apane === tab));
+          if (tab === "analytics") renderAnalyticsUI();
+        });
+      });
+
+      function populateAdminFields() {
+        $("admRateGamepass").value = getMethodRate("gamepass");
+        $("admRateAccount").value = getMethodRate("account");
+        $("admRateGroup").value = getMethodRate("group");
+        $("admStockDisplay").value = cfg.stockDisplay || "";
+        $("admStockMaxK").value = cfg.stockMaxK || 650;
+        $("admMinOrderK").value = cfg.minOrderK || 50;
+        $("admStoreStatus").value = cfg.storeStatus || "online";
+        $("admStatusText").value = cfg.statusText || "Stock Available";
+        $("admAnnounceEnabled").checked = Boolean(cfg.announcementEnabled);
+        $("admAnnounceText").value = cfg.announcementText || "";
+
+        $("admBrandName").value = cfg.brandName || "";
+        $("admSubtitle").value = cfg.subtitle || "";
+        $("admGroupName").value = cfg.groupName || "";
+        $("admGroupUrl").value = cfg.groupUrl || "";
+        $("admMascotSrc").value = cfg.mascotSrc || "assets/mascot.png";
+        $("admCryptos").value = (cfg.cryptos || []).join(", ");
+        $("admAnalyticsEndpoint").value = cfg.analyticsEndpoint || "";
+
+        renderAdminMmEditor();
+      }
+
+      function renderAdminMmEditor() {
+        const wrap = $("admMmEditor");
+        wrap.innerHTML = "";
+        (cfg.middlemen || []).forEach((mm, idx) => {
+          const row = document.createElement("div");
+          row.className = "admin-mm-item";
+          row.innerHTML = `
+            <input type="text" class="inp mm-e-name" placeholder="Name" />
+            <input type="text" class="inp mm-e-handle" placeholder="discord.gg/..." />
+            <input type="url" class="inp mm-e-url" placeholder="https://discord.gg/..." />
+            <button type="button" class="btn-soft btn-sm" style="color:var(--rose-err);">✕</button>
+          `;
+          row.querySelector(".mm-e-name").value = mm.name || "";
+          row.querySelector(".mm-e-handle").value = mm.handle || "";
+          row.querySelector(".mm-e-url").value = mm.url || "";
+          row.querySelector("button").addEventListener("click", () => {
+            cfg.middlemen.splice(idx, 1);
+            renderAdminMmEditor();
+          });
+          wrap.appendChild(row);
+        });
+      }
+
+      $("admAddMmBtn").addEventListener("click", () => {
+        cfg.middlemen = cfg.middlemen || [];
+        cfg.middlemen.push({ name: "New MM", handle: "discord.gg/invite", url: "https://discord.gg/invite" });
+        renderAdminMmEditor();
+      });
+
+      $("admMascotFile").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          $("admMascotSrc").value = reader.result;
+          showToast("Mascot image loaded — click Apply Live Changes");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function readAdminIntoConfig() {
+        const mmRows = document.querySelectorAll("#admMmEditor .admin-mm-item");
+        const mms = [];
+        mmRows.forEach((r) => {
+          const name = r.querySelector(".mm-e-name").value.trim();
+          const handle = r.querySelector(".mm-e-handle").value.trim();
+          const url = r.querySelector(".mm-e-url").value.trim();
+          if (name && url) mms.push({ name, handle: handle || url, url });
+        });
+
+        cfg = {
+          ...cfg,
+          brandName: $("admBrandName").value.trim() || "Cookie Robux",
+          subtitle: $("admSubtitle").value.trim() || "Clean payout Robux from game revenue",
+          announcementEnabled: $("admAnnounceEnabled").checked,
+          announcementText: $("admAnnounceText").value.trim(),
+          storeStatus: $("admStoreStatus").value,
+          statusText: $("admStatusText").value.trim() || "Stock Available",
+          stockDisplay: $("admStockDisplay").value.trim() || "650K+",
+          stockMaxK: Math.max(10, Number($("admStockMaxK").value) || 650),
+          minOrderK: Math.max(1, Number($("admMinOrderK").value) || 50),
+          rates: {
+            gamepass: Math.max(0, Number($("admRateGamepass").value) || 3.9),
+            account: Math.max(0, Number($("admRateAccount").value) || 3.9),
+            group: Math.max(0, Number($("admRateGroup").value) || 6.0)
+          },
+          mascotSrc: $("admMascotSrc").value.trim() || "assets/mascot.png",
+          groupName: $("admGroupName").value.trim() || "Sillycool Studios",
+          groupUrl: $("admGroupUrl").value.trim() || BASE_CFG.groupUrl,
+          middlemen: mms,
+          cryptos: $("admCryptos").value.split(",").map((s) => s.trim()).filter(Boolean),
+          analyticsEndpoint: $("admAnalyticsEndpoint").value.trim()
+        };
+      }
+
+      $("applyAdminBtn").addEventListener("click", () => {
+        readAdminIntoConfig();
+        try { localStorage.setItem(CFG_STORAGE_KEY, JSON.stringify(cfg)); } catch (_) {}
+        renderSite();
+        showToast("Live changes applied!");
+      });
+
+      function generateConfigJsString() {
+        readAdminIntoConfig();
+        return `// Cookie Robux v2.0 — Generated from Admin Panel\nwindow.SITE_CONFIG = ${JSON.stringify(cfg, null, 2)};\n`;
+      }
+
+      $("downloadConfigBtn").addEventListener("click", () => {
+        const blob = new Blob([generateConfigJsString()], { type: "application/javascript" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "config.js";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast("config.js downloaded!");
+      });
+
+      $("copyConfigBtn").addEventListener("click", () => {
+        copyText(generateConfigJsString(), "config.js");
+      });
+
+      $("resetDefaultsBtn").addEventListener("click", () => {
+        localStorage.removeItem(CFG_STORAGE_KEY);
+        cfg = JSON.parse(JSON.stringify(BASE_CFG));
+        populateAdminFields();
+        renderSite();
+        showToast("Reset to default config.js");
+      });
+
+      $("clearAnalyticsBtn").addEventListener("click", async () => {
+        localStorage.removeItem(ANALYTICS_KEY);
+        const base = getWorkerBase();
+        if (base && adminUnlocked) {
+          try {
+            await fetch(base + "/clear", {
+              method: "POST",
+              headers: { "X-Admin-Pass": ADMIN_PASS_HASH }
+            });
+          } catch (_) {}
+        }
+        renderAnalyticsUI();
+        showToast("Analytics cleared");
+      });
+
+      $("refreshAnalyticsBtn").addEventListener("click", () => {
+        renderAnalyticsUI();
+        showToast("Analytics refreshed");
+      });
+
+      document.querySelectorAll("[data-spark-days]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sparkDays = Number(btn.dataset.sparkDays) || 7;
+          document.querySelectorAll("[data-spark-days]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderAnalyticsUI();
+        });
+      });
+
+      // ================= INTERACTIVE WORLD MAP (COUNTRIES) =================
+      // Numeric ISO-3166-1 -> Alpha-2 mapping for major countries used by world-atlas
+      const NUM_TO_ALPHA2 = {
+        "840":"US","124":"CA","484":"MX","076":"BR","032":"AR","152":"CL","170":"CO","604":"PE",
+        "826":"GB","250":"FR","276":"DE","380":"IT","724":"ES","528":"NL","056":"BE","756":"CH",
+        "040":"AT","616":"PL","752":"SE","578":"NO","208":"DK","246":"FI","372":"IE","620":"PT",
+        "300":"GR","203":"CZ","642":"RO","348":"HU","804":"UA","643":"RU","792":"TR",
+        "356":"IN","586":"PK","050":"BD","144":"LK","524":"NP","156":"CN","392":"JP","410":"KR",
+        "360":"ID","608":"PH","704":"VN","764":"TH","458":"MY","702":"SG","158":"TW","344":"HK",
+        "036":"AU","554":"NZ","682":"SA","784":"AE","634":"QA","414":"KW","376":"IL","818":"EG",
+        "710":"ZA","566":"NG","404":"KE","504":"MA","012":"DZ"
+      };
+
+      let mapLibsLoaded = false;
+      let cachedWorldFeatures = null;
+
+      function loadScript(src) {
+        return new Promise((res, rej) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.onload = res;
+          s.onerror = rej;
+          document.head.appendChild(s);
+        });
+      }
+
+      async function ensureWorldMapData() {
+        if (cachedWorldFeatures) return cachedWorldFeatures;
+        if (!mapLibsLoaded) {
+          await loadScript("https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js");
+          await loadScript("https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js");
+          await loadScript("https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js");
+          mapLibsLoaded = true;
+        }
+        const resp = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
+        const topo = await resp.json();
+        cachedWorldFeatures = window.topojson.feature(topo, topo.objects.countries).features;
+        return cachedWorldFeatures;
+      }
+
+      function renderMiniBars(el, entries, suffix = "") {
+        el.innerHTML = "";
+        if (!entries.length) {
+          el.innerHTML = `<div style="font-size:0.78rem; color:var(--muted); font-weight:600;">No data yet.</div>`;
+          return;
+        }
+        const total = entries.reduce((s, [, v]) => s + v, 0) || 1;
+        const maxV = Math.max(...entries.map(([, v]) => v), 1);
+        entries.forEach(([label, val]) => {
+          const pct = Math.round((val / total) * 100);
+          const row = document.createElement("div");
+          row.className = "country-row";
+          row.style.gridTemplateColumns = "110px 1fr 72px";
+          row.innerHTML = `
+            <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${label}</span>
+            <div class="country-bar-bg"><div class="country-bar-fill" style="width:${Math.max(4, Math.round((val / maxV) * 100))}%"></div></div>
+            <span style="text-align:right;">${val}${suffix} (${pct}%)</span>
+          `;
+          el.appendChild(row);
+        });
+      }
+
+      function renderSparkline(byDate, days) {
+        const box = $("sparklineBox");
+        const pts = [];
+        for (let i = days - 1; i >= 0; i--) {
+          const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+          pts.push({ d, v: (byDate && byDate[d]) || 0 });
+        }
+        const maxV = Math.max(...pts.map((p) => p.v), 1);
+        const w = 360, h = 100, pad = 10;
+        const stepX = (w - pad * 2) / Math.max(1, pts.length - 1);
+        const coords = pts.map((p, idx) => {
+          const x = pad + idx * stepX;
+          const y = h - pad - ((p.v / maxV) * (h - pad * 2.4));
+          return [x, y];
+        });
+        const linePath = coords.map((c, i) => (i === 0 ? "M" : "L") + c[0].toFixed(1) + "," + c[1].toFixed(1)).join(" ");
+        const areaPath = `${linePath} L${coords[coords.length - 1][0].toFixed(1)},${h - pad} L${coords[0][0].toFixed(1)},${h - pad} Z`;
+        const sum = pts.reduce((s, p) => s + p.v, 0);
+        box.innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="spkGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ff3b9a" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#ff3b9a" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <path d="${areaPath}" fill="url(#spkGrad)"/>
+            <path d="${linePath}" fill="none" stroke="#d11773" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            ${coords.map((c, i) => `<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${pts.length <= 10 ? 3.2 : 1.8}" fill="#d11773"><title>${pts[i].d}: ${pts[i].v} visits</title></circle>`).join("")}
+          </svg>
+          <div style="display:flex; justify-content:space-between; font-size:0.72rem; font-weight:700; color:var(--muted); margin-top:4px;">
+            <span>${pts[0].d.slice(5)}</span>
+            <span>${sum} visits in last ${days}d</span>
+            <span>Today</span>
+          </div>
+        `;
+      }
+
+      async function renderAnalyticsUI() {
+        const data = await fetchAnalyticsData();
+        const today = new Date().toISOString().slice(0, 10);
+        const countryEntries = Object.entries(data.countries || {}).sort((a, b) => b[1].count - a[1].count);
+
+        $("kpiTotalVisits").textContent = (data.total || 0).toLocaleString("en-US");
+        $("kpiUniqueVisitors").textContent = (data.uniqueIds ? data.uniqueIds.length : 0).toLocaleString("en-US");
+        $("kpiTodayVisits").textContent = (data.byDate && data.byDate[today] ? data.byDate[today] : 0).toLocaleString("en-US");
+        $("kpiCountries").textContent = String(countryEntries.filter(([c]) => c !== "UN").length);
+
+        // 1. Traffic Sparkline
+        renderSparkline(data.byDate || {}, sparkDays);
+
+        // 2. Device & Browser Breakdown
+        renderMiniBars($("deviceBreakdown"), Object.entries(data.devices || {}).sort((a, b) => b[1] - a[1]));
+        renderMiniBars($("browserBreakdown"), Object.entries(data.browsers || {}).sort((a, b) => b[1] - a[1]).slice(0, 4));
+
+        // 3. Calculator Demand Heatmap
+        const cd = data.calcDemand || emptyAnalytics().calcDemand;
+        const mEntries = [
+          ["Gamepass", cd.methods.gamepass || 0],
+          ["Account", cd.methods.account || 0],
+          ["Group Payout", cd.methods.group || 0]
+        ];
+        const totalCalc = mEntries.reduce((s, [, v]) => s + v, 0);
+        const combos = Object.entries(cd.combos || {}).sort((a, b) => b[1] - a[1]);
+        if (combos.length > 0 && totalCalc > 0) {
+          const [topCombo, topCount] = combos[0];
+          const pct = Math.round((topCount / totalCalc) * 100);
+          $("demandInsight").textContent = `Top Buyer Demand: ${pct}% of calculator checks were for ${topCombo.replace("gamepass", "Gamepass").replace("account", "Account").replace("group", "Group Payout")}`;
+        } else {
+          $("demandInsight").textContent = "Calculator demand insights will appear as visitors test amounts & methods.";
+        }
+        renderMiniBars($("demandMethodBars"), mEntries);
+
+        const bucketOrder = ["<50K", "50K-99K", "100K-199K", "200K-349K", "350K+"];
+        const maxB = Math.max(...bucketOrder.map((b) => cd.buckets[b] || 0), 1);
+        const bGrid = $("demandBucketGrid");
+        bGrid.innerHTML = "";
+        bucketOrder.forEach((b) => {
+          const v = cd.buckets[b] || 0;
+          const intensity = v === 0 ? 0 : Math.min(1, v / maxB);
+          const bg = intensity === 0 ? "#ffffff" : intensity > 0.65 ? "#ff3b9a" : intensity > 0.3 ? "#ff99cc" : "#ffe3f2";
+          const txt = intensity > 0.65 ? "#ffffff" : "var(--text)";
+          const subTxt = intensity > 0.65 ? "rgba(255,255,255,0.9)" : "var(--muted)";
+          const cell = document.createElement("div");
+          cell.className = "heat-cell";
+          cell.style.background = bg;
+          cell.innerHTML = `<div class="hc-lbl" style="color:${subTxt};">${b}</div><div class="hc-val" style="color:${txt};">${v}</div>`;
+          bGrid.appendChild(cell);
+        });
+
+        // 4. Click & Conversion Tracker
+        const clk = data.clicks || emptyAnalytics().clicks;
+        const mmTotal = Object.values(clk.mm || {}).reduce((s, v) => s + v, 0);
+        $("clickSummaryGrid").innerHTML = `
+          <div class="click-stat"><div class="cs-num">${mmTotal}</div><div class="cs-lbl">MM Clicks</div></div>
+          <div class="click-stat"><div class="cs-num">${clk.group || 0}</div><div class="cs-lbl">Group Clicks</div></div>
+          <div class="click-stat"><div class="cs-num">${clk.copyOrder || 0}</div><div class="cs-lbl">Copy Order</div></div>
+        `;
+        renderMiniBars($("mmClickBars"), Object.entries(clk.mm || {}).sort((a, b) => b[1] - a[1]));
+
+        // 5. Live Visitor Traffic Feed (Country Flag + Device + Browser + Time Ago — NO Referrer)
+        const feed = $("liveFeedList");
+        feed.innerHTML = "";
+        const recent = data.recent || [];
+        if (!recent.length) {
+          feed.innerHTML = `<div style="font-size:0.8rem; color:var(--muted); font-weight:600;">No visits recorded yet.</div>`;
+        } else {
+          recent.slice(0, 15).forEach((item) => {
+            const row = document.createElement("div");
+            row.className = "feed-row";
+            row.innerHTML = `
+              <span>${countryFlag(item.code)} ${item.name || item.code}</span>
+              <span class="feed-meta">
+                <span class="feed-chip">${item.device || "Desktop"}</span>
+                <span>${item.browser || "Browser"}</span>
+                <span>• ${timeAgo(item.ts)}</span>
+              </span>
+            `;
+            feed.appendChild(row);
+          });
+        }
+
+        // 6. Top Countries + Conversion Rate %
+        const table = $("countryTable");
+        table.innerHTML = "";
+        if (countryEntries.length === 0) {
+          table.innerHTML = `<div style="font-size:0.84rem; color:var(--muted); font-weight:600;">No country visits recorded yet.</div>`;
+        } else {
+          const maxCount = Math.max(...countryEntries.map(([, v]) => v.count), 1);
+          countryEntries.slice(0, 10).forEach(([code, info]) => {
+            const cClicks = (clk.byCountry && clk.byCountry[code]) || 0;
+            const conv = info.count ? Math.min(100, Math.round((cClicks / info.count) * 100)) : 0;
+            const row = document.createElement("div");
+            row.className = "country-row";
+            row.style.gridTemplateColumns = "155px 1fr 115px";
+            row.innerHTML = `
+              <span>${countryFlag(code)} ${info.name} (${code})</span>
+              <div class="country-bar-bg"><div class="country-bar-fill" style="width:${Math.max(4, Math.round((info.count / maxCount) * 100))}%"></div></div>
+              <span style="text-align:right;">${info.count} • ${conv}% conv</span>
+            `;
+            table.appendChild(row);
+          });
+        }
+
+        // 7. Interactive World Map
+        const container = $("worldMapContainer");
+        const tooltip = $("mapTooltip");
+        try {
+          const features = await ensureWorldMapData();
+          const width = 820, height = 390;
+          const projection = window.d3.geoNaturalEarth1().fitSize([width, height], { type: "FeatureCollection", features });
+          const pathGen = window.d3.geoPath().projection(projection);
+          const maxVisits = Math.max(...countryEntries.map(([, v]) => v.count), 1);
+
+          const svgNS = "http://www.w3.org/2000/svg";
+          const svg = document.createElementNS(svgNS, "svg");
+          svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+
+          features.forEach((feat) => {
+            const numId = String(feat.id).padStart(3, "0");
+            const alpha2 = NUM_TO_ALPHA2[numId] || "";
+            const cData = alpha2 && data.countries ? data.countries[alpha2] : null;
+            const count = cData ? cData.count : 0;
+            const cClicks = (alpha2 && clk.byCountry && clk.byCountry[alpha2]) || 0;
+            const conv = count ? Math.min(100, Math.round((cClicks / count) * 100)) : 0;
+            const cName = (cData && cData.name) || (feat.properties && feat.properties.name) || "Country";
+
+            let fill = "#f7dce9";
+            if (count > 0) {
+              const ratio = count / maxVisits;
+              fill = ratio > 0.65 ? "#d11773" : ratio > 0.3 ? "#ff3b9a" : "#ff8cc6";
+            }
+
+            const p = document.createElementNS(svgNS, "path");
+            p.setAttribute("d", pathGen(feat) || "");
+            p.setAttribute("fill", fill);
+            p.setAttribute("class", "map-country");
+
+            p.addEventListener("mousemove", (ev) => {
+              const rect = $("worldMapShell").getBoundingClientRect();
+              tooltip.textContent = `${cName}: ${count} visit${count === 1 ? "" : "s"} • ${conv}% conv`;
+              tooltip.style.left = Math.min(rect.width - 200, Math.max(8, ev.clientX - rect.left + 12)) + "px";
+              tooltip.style.top = Math.max(8, ev.clientY - rect.top - 34) + "px";
+              tooltip.style.opacity = "1";
+            });
+            p.addEventListener("mouseleave", () => { tooltip.style.opacity = "0"; });
+            svg.appendChild(p);
+          });
+
+          container.innerHTML = "";
+          container.appendChild(svg);
+        } catch (_) {
+          container.innerHTML = `<div style="padding:24px; text-align:center;">World map requires internet access to load country vectors. Country breakdown is shown below.</div>`;
+        }
+      }
+
+      // Init
+      renderSite();
+      recordVisit();
+      if (window.location.hash === "#admin") openAdminModal();
     })();
   </script>
 </body>

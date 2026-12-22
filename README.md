@@ -1,12 +1,16 @@
-# Cookie Robux
+# Cookie Robux v4.0 — Complete Package (Storefront + Global Analytics Worker)
 
-Lightweight, fast pink Barbie-core info page for **Cookie Robux**.
+## Included Files
+- `index.html` — Full revamped storefront + Admin Panel (`Mango@1234`, zero saved auth, re-locks on reload)
+- `config.js` — Individual rates (`$3.90` Gamepass, `$3.90` Account, `$6.00` Group Payout), stock, links, and art paths
+- `assets/mascot.png`, `assets/method-gamepass.png`, `assets/method-account.png`, `assets/method-group.png` — All 4 anime illustrations
+- `cloudflare-worker/worker.js` — 1-file free Cloudflare Worker for real worldwide visitor, demand heatmap, and click/conversion tracking
+- `.nojekyll` — Clean static deploy on GitHub Pages / Cloudflare Pages
 
-## Files
-- `index.html` — Main info page (Calculator, Live Stock, Delivery Methods, MM Links, Crypto)
-- `config.js` — Edit live stock, rate, minimum order (50K), Roblox group URL, and MM links here
-- `assets/` — Custom kawaii chibi SVG illustrations (zero external image dependencies)
-- `.nojekyll` — Clean static deploy on GitHub / Cloudflare Pages
-
-## Updating Live Stock
-Edit `config.js` on GitHub and commit — Cloudflare Pages auto-redeploys in ~30 seconds.
+## Enabling Worldwide Live Analytics (2 Minutes, 100% Free)
+1. Go to **Cloudflare Dashboard → Storage & Databases → KV** → Create a namespace named **`ANALYTICS_KV`**.
+2. Go to **Workers & Pages → Create Worker**, paste the contents of `cloudflare-worker/worker.js`, and deploy.
+3. In your Worker's **Settings → Bindings**, add a KV Namespace binding:
+   - **Variable name:** `ANALYTICS_KV`
+   - **KV Namespace:** `ANALYTICS_KV`
+4. Copy your Worker URL (e.g. `https://cookie-analytics.yourname.workers.dev`) into `config.js` under `analyticsEndpoint` (or inside **Admin → Publish / Export**).

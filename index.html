@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Robux For Sale — Clean Game Payouts</title>
+<meta name="description" content="Clean payout Robux from game revenue. 650K+ live stock at $3.9/1K via Gamepass, Account, or Payouts. Crypto only. Halal, Jace, Astro MM only." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #06070a;
+    --bg-elev: #0c0e14;
+    --card: rgba(16, 19, 28, 0.78);
+    --card-solid: #10131c;
+    --card-hover: rgba(23, 28, 41, 0.92);
+    --border: rgba(255, 255, 255, 0.075);
+    --border-hi: rgba(255, 255, 255, 0.16);
+    --text: #f3f6fc;
+    --muted: #8b95ad;
+    --emerald: #10b981;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --emerald-glow: rgba(16, 185, 129, 0.35);
+    --blue: #3b82f6;
+    --blue-soft: rgba(59, 130, 246, 0.14);
+    --violet: #8b5cf6;
+    --amber: #f59e0b;
+    --radius-xl: 28px;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-pill: 999px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Minimal Dark Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.24); }
+
+  /* Ambient Curved Background Glows */
+  .bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(110px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.42;
+  }
+  .orb-1 { width: 520px; height: 520px; top: -180px; left: -120px; background: radial-gradient(circle, rgba(16,185,129,0.34), transparent 70%); }
+  .orb-2 { width: 540px; height: 540px; top: 18%; right: -180px; background: radial-gradient(circle, rgba(59,130,246,0.28), transparent 70%); }
+  .orb-3 { width: 460px; height: 460px; bottom: -160px; left: 30%; background: radial-gradient(circle, rgba(139,92,246,0.22), transparent 70%); }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 20px 80px;
+  }
+
+  /* Floating Curved Glass Navbar */
+  .nav {
+    position: sticky;
+    top: 16px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 14px 10px 20px;
+    background: rgba(12, 14, 21, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    margin-bottom: 42px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981, #059669);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 18px var(--emerald-glow);
+    flex-shrink: 0;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    transition: all 0.2s ease;
+  }
+  .nav-links a:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--text);
+    color: #07090e;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 18px;
+    border-radius: var(--radius-pill);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    text-decoration: none;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.16);
+  }
+
+  /* Hero Section */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: stretch;
+    margin-bottom: 56px;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px 4px;
+  }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--emerald-soft);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    color: #34d399;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 18px;
+  }
+  .live-pill.away {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #fbbf24;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 800;
+    line-height: 1.07;
+    letter-spacing: -0.035em;
+    margin-bottom: 16px;
+  }
+  .grad-text {
+    background: linear-gradient(135deg, #ffffff 25%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 26px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #03150e;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.28);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(16, 185, 129, 0.4);
+  }
+  .btn-ghost {
+    background: var(--card);
+    color: var(--text);
+    border-color: var(--border-hi);
+  }
+  .btn-ghost:hover {
+    background: var(--card-hover);
+    transform: translateY(-2px);
+  }
+
+  /* Live Stock Bento Card */
+  .stock-card {
+    background: linear-gradient(160deg, rgba(19, 24, 37, 0.92), rgba(10, 12, 19, 0.96));
+    border: 1px solid var(--border-hi);
+    border-radius: var(--radius-xl);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  .stock-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(16,185,129,0.16), transparent 55%);
+    pointer-events: none;
+  }
+  .stock-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+  .kicker {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .stock-big {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(42px, 5.2vw, 58px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: #fff;
+    margin: 6px 0 4px;
+  }
+  .stock-big span {
+    color: var(--emerald);
+    font-size: 0.55em;
+    margin-left: 4px;
+  }
+  .stock-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    position: relative;
+  }
+  .mini-stat {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 13px 15px;
+  }
+  .mini-stat .val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 3px;
+  }
+  .mini-stat .val.green { color: #34d399; }
+  .trust-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 15px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    border-radius: var(--radius-md);
+    font-size: 12.5px;
+    color: #a7f3d0;
+    position: relative;
+  }
+
+  /* Section Headings */
+  .sec { margin-bottom: 58px; }
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .sec-head h2 {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-top: 4px;
+  }
+  .sec-head p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 460px;
+  }
+
+  /* Delivery Methods Cards ("What Everything Means") */
+  .methods-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .m-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+  }
+  .m-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hi);
+    background: var(--card-hover);
+  }
+  .m-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .m-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    border: 1px solid var(--border-hi);
+  }
+  .m-icon.acc { background: rgba(16, 185, 129, 0.14); color: #34d399; }
+  .m-icon.gp  { background: rgba(59, 130, 246, 0.14); color: #60a5fa; }
+  .m-icon.pay { background: rgba(139, 92, 246, 0.16); color: #a78bfa; }
+  .pill-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .pill-tag.fast { background: var(--emerald-soft); color: #34d399; border-color: rgba(16,185,129,0.3); }
+  .m-card h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
+  .m-desc { font-size: 13.5px; color: var(--muted); }
+  .m-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12.8px;
+    color: #cbd5e1;
+  }
+  .m-list li { display: flex; align-items: flex-start; gap: 8px; }
+  .m-list li::before {
+    content: "✓";
+    color: var(--emerald);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* Interactive Calculator Card */
+  .calc-box {
+    background: linear-gradient(155deg, rgba(16, 20, 31, 0.9), rgba(11, 13, 20, 0.95));
+    border: 1px solid var(--border-hi);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 26px;
+    align-items: center;
+  }
+  .calc-controls { display: flex; flex-direction: column; gap: 18px; }
+  .seg-tabs {
+    display: inline-flex;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 4px;
+    gap: 4px;
+    width: fit-content;
+    flex-wrap: wrap;
+  }
+  .seg-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.18s ease;
+  }
+  .seg-btn.active {
+    background: var(--text);
+    color: #07090e;
+  }
+  .amt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .amt-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-hi);
+    border-radius: var(--radius-md);
+    padding: 8px 14px;
+  }
+  .amt-input-wrap input {
+    width: 96px;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    outline: none;
+    text-align: right;
+  }
+  .amt-input-wrap span {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--emerald);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--emerald);
+    border: 3px solid #06070a;
+    cursor: pointer;
+    box-shadow: 0 0 14px var(--emerald-glow);
+  }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .preset-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: var(--radius-pill);
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    transition: all 0.16s ease;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    background: var(--emerald-soft);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: #34d399;
+  }
+
+  .calc-summary {
+    background: rgba(6, 7, 11, 0.72);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sum-price {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #fff;
+    line-height: 1.05;
+  }
+  .sum-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .sum-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+  }
+  .sum-line b { color: var(--text); font-family: 'JetBrains Mono', monospace; }
+  .gp-note {
+    font-size: 12px;
+    color: #93c5fd;
+    background: var(--blue-soft);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 9px 12px;
+    border-radius: 12px;
+    display: none;
+  }
+  .gp-note.show { display: block; }
+
+  /* Trust & Payment Split */
+  .split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .mm-list { display: flex; flex-direction: column; gap: 10px; }
+  .mm-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  .mm-left { display: flex; align-items: center; gap: 12px; }
+  .mm-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(59,130,246,0.22));
+    border: 1px solid rgba(16,185,129,0.35);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: #34d399;
+    font-size: 14px;
+  }
+  .mm-name { font-weight: 700; font-size: 14.5px; }
+  .mm-desc { font-size: 12px; color: var(--muted); }
+  .verified-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: #34d399;
+    background: var(--emerald-soft);
+    border: 1px solid rgba(16,185,129,0.3);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+  .crypto-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .coin-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-hi);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .coin-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--emerald);
+  }
+  .notice-box {
+    margin-top: auto;
+    padding: 13px 15px;
+    border-radius: var(--radius-md);
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.24);
+    color: #fde68a;
+    font-size: 12.8px;
+  }
+
+  /* Expandable FAQ */
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  details.faq {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  details.faq[open] {
+    border-color: var(--border-hi);
+    background: var(--card-hover);
+  }
+  details.faq summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 14.5px;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    font-size: 20px;
+    color: var(--muted);
+    font-weight: 500;
+    transition: transform 0.2s ease;
+  }
+  details.faq[open] summary::after {
+    transform: rotate(45deg);
+    color: var(--emerald);
+  }
+  details.faq p {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* Footer CTA */
+  .footer-cta {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.12));
+    border: 1px solid var(--border-hi);
+    border-radius: var(--radius-xl);
+    padding: 34px 28px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .footer-cta h2 { font-size: clamp(22px, 3vw, 28px); font-weight: 800; letter-spacing: -0.02em; }
+  .footer-cta p { color: var(--muted); font-size: 14px; max-width: 500px; }
+  .footer-meta {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #111827;
+    color: #fff;
+    border: 1px solid rgba(16, 185, 129, 0.5);
+    padding: 11px 20px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 900px) {
+    .hero, .calc-box, .split-grid { grid-template-columns: 1fr; }
+    .methods-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="wrap">
+    <!-- Floating Curved Navbar -->
+    <nav class="nav">
+      <a href="#" class="brand">
+        <span class="brand-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#03150e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+        </span>
+        <span id="navBrand">Clean Robux</span>
+      </a>
+      <div class="nav-links">
+        <a href="#methods">Delivery Explained</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#trust">MM &amp; Crypto</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <button class="nav-cta" onclick="copyDiscord()">
+        <span>Buy via Discord</span>
+      </button>
+    </nav>
+
+    <!-- Hero + Live Stock Card -->
+    <section class="hero">
+      <div class="hero-left">
+        <div id="statusPill" class="live-pill">
+          <span class="pulse-dot"></span>
+          <span id="statusText">ONLINE &amp; SELLING • CLEAN GAME PAYOUTS</span>
+        </div>
+        <h1><span class="grad-text">Robux For Sale</span><br />Clean, Fast &amp; Safe.</h1>
+        <p id="heroTagline" class="hero-sub">
+          100% clean payout Robux directly from Roblox game revenue. Pick Account, Gamepass, or Group Payouts — secured strictly with Halal, Jace, or Astro MM.
+        </p>
+        <div class="hero-actions">
+          <a href="#calculator" class="btn btn-primary">Calculate Order</a>
+          <a href="#methods" class="btn btn-ghost">How Delivery Works</a>
+        </div>
+      </div>
+
+      <div class="stock-card">
+        <div class="stock-top">
+          <span class="kicker">Live Available Stock</span>
+          <span id="updatedBadge" class="pill-tag fast">Live Now</span>
+        </div>
+        <div>
+          <div class="stock-big"><span id="stockVal" style="color:#fff;font-size:1em;margin:0;">650K+</span><span>R$</span></div>
+          <div style="font-size:13px;color:var(--muted);">Clean developer payout balance ready to deliver</div>
+        </div>
+        <div class="stock-grid">
+          <div class="mini-stat">
+            <div class="kicker">Current Rate</div>
+            <div id="rateVal" class="val green">$3.90 / 1K</div>
+          </div>
+          <div class="mini-stat">
+            <div class="kicker">Payment</div>
+            <div class="val">Crypto Only</div>
+          </div>
+        </div>
+        <div class="trust-strip">
+          <span>Verified Middleman Only</span>
+          <strong style="color:#fff;">Halal • Jace • Astro</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Methods Explained -->
+    <section id="methods" class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="kicker" style="color:#34d399;">No Confusion</div>
+          <h2>What Each Delivery Method Means</h2>
+        </div>
+        <p>Pick whichever option fits your trade. Every method uses the same clean game-payout Robux.</p>
+      </div>
+
+      <div class="methods-grid">
+        <div class="m-card">
+          <div class="m-head">
+            <div class="m-icon acc">👤</div>
+            <span class="pill-tag fast">Instant • No Pending</span>
+          </div>
+          <h3>Account Delivery</h3>
+          <p class="m-desc">
+            <strong>I give you the Roblox account</strong> pre-loaded with your exact Robux balance already sitting on it.
+          </p>
+          <ul class="m-list">
+            <li>Zero 5-day Roblox pending wait</li>
+            <li>Full login handover (change password &amp; email right away)</li>
+            <li>Spend, gift gamepasses, or trade immediately</li>
+          </ul>
+        </div>
+
+        <div class="m-card">
+          <div class="m-head">
+            <div class="m-icon gp">🎟️</div>
+            <span class="pill-tag">Direct to Your Main</span>
+          </div>
+          <h3>Gamepass Delivery</h3>
+          <p class="m-desc">
+            You create a <strong>Gamepass</strong> on your own Roblox experience, send me the link, and I buy it directly.
+          </p>
+          <ul class="m-list">
+            <li>Stays on your main Roblox account</li>
+            <li>Standard Roblox pending time (~5 days)</li>
+            <li>Note: Roblox takes a 30% marketplace fee on gamepasses</li>
+          </ul>
+        </div>
+
+        <div class="m-card">
+          <div class="m-head">
+            <div class="m-icon pay">⚡</div>
+            <span class="pill-tag">Group Funds</span>
+          </div>
+          <h3>Group Payouts</h3>
+          <p class="m-desc">
+            Sent straight from <strong>my Roblox group's clean game revenue</strong> directly into your main account balance.
+          </p>
+          <ul class="m-list">
+            <li>0% Roblox marketplace tax taken</li>
+            <li>Instant once your account meets Roblox's 14-day group join timer</li>
+            <li>Best for repeat buyers &amp; bulk orders</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Price Calculator -->
+    <section id="calculator" class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="kicker" style="color:#60a5fa;">Instant Quote</div>
+          <h2>Robux Price Calculator</h2>
+        </div>
+        <p>Choose your delivery method and amount to get your exact crypto total and a ready-to-send order message.</p>
+      </div>
+
+      <div class="calc-box">
+        <div class="calc-controls">
+          <div>
+            <div class="kicker" style="margin-bottom:8px;">1. Select Delivery Method</div>
+            <div class="seg-tabs" id="methodTabs">
+              <button class="seg-btn active" data-method="Account">Account</button>
+              <button class="seg-btn" data-method="Gamepass">Gamepass</button>
+              <button class="seg-btn" data-method="Payouts">Group Payouts</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="amt-row" style="margin-bottom:10px;">
+              <span class="kicker">2. Robux Amount (in K)</span>
+              <div class="amt-input-wrap">
+                <input id="kInput" type="number" min="1" max="650" step="1" value="50" />
+                <span>K R$</span>
+              </div>
+            </div>
+            <input id="kSlider" type="range" min="1" max="650" step="1" value="50" />
+          </div>
+
+          <div class="presets" id="presets">
+            <button class="preset-btn" data-k="5">5K</button>
+            <button class="preset-btn" data-k="10">10K</button>
+            <button class="preset-btn" data-k="25">25K</button>
+            <button class="preset-btn active" data-k="50">50K</button>
+            <button class="preset-btn" data-k="100">100K</button>
+            <button class="preset-btn" data-k="250">250K</button>
+          </div>
+        </div>
+
+        <div class="calc-summary">
+          <div class="kicker">Estimated Crypto Total</div>
+          <div id="totalUsd" class="sum-price">$195.00</div>
+          <div class="sum-lines">
+            <div class="sum-line"><span>Robux Amount</span><b id="sumRobux">50,000 R$</b></div>
+            <div class="sum-line"><span>Rate</span><b id="sumRate">$3.90 / 1K</b></div>
+            <div class="sum-line"><span>Delivery Via</span><b id="sumMethod">Account</b></div>
+            <div class="sum-line"><span>Middleman</span><b>Halal / Jace / Astro</b></div>
+          </div>
+          <div id="gpNote" class="gp-note">
+            Gamepass info: After Roblox's 30% fee, a <strong id="gpRaw">50,000</strong> R$ pass nets <strong id="gpNet">35,000</strong> R$ (or list at <strong id="gpGross">71,429</strong> R$ to receive the full amount).
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="copyOrder()">
+            Copy Order Message
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted Middlemen & Crypto -->
+    <section id="trust" class="sec">
+      <div class="split-grid">
+        <div class="panel">
+          <div>
+            <div class="kicker" style="color:#34d399;">Escrow Safety</div>
+            <h3 style="font-size:20px;margin-top:4px;">Accepted Middlemen Only</h3>
+          </div>
+          <div id="mmList" class="mm-list"></div>
+        </div>
+
+        <div class="panel">
+          <div>
+            <div class="kicker" style="color:#60a5fa;">Fast Settlement</div>
+            <h3 style="font-size:20px;margin-top:4px;">Payment Method: Crypto</h3>
+          </div>
+          <p style="font-size:13.5px;color:var(--muted);">
+            All trades are settled in cryptocurrency for fast confirmation and zero chargeback risk.
+          </p>
+          <div id="coinPills" class="crypto-pills"></div>
+          <div class="notice-box">
+            <strong>Strict Policy:</strong> Crypto only — no PayPal, CashApp, or gift cards. Deals are strictly handled through <strong>Halal, Jace, or Astro</strong> only.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Quick Answers</div>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>What does "Account" delivery actually mean?</summary>
+          <p>Instead of waiting 5 days for a Gamepass to pend, I hand over a Roblox account that already holds the exact Robux amount you bought. Once you receive it through the middleman, you change the password/email and spend or gift the Robux right away.</p>
+        </details>
+        <details class="faq">
+          <summary>Where does the Robux come from? Is it clean?</summary>
+          <p>Yes — 100% clean payout Robux earned directly from Roblox game revenue. No poisoned, stolen, or chargeback-risk Robux.</p>
+        </details>
+        <details class="faq">
+          <summary>Can we use a different middleman?</summary>
+          <p>No. For both your safety and mine, I strictly use <strong>Halal, Jace, or Astro</strong> only. Please don't ask to use unknown or personal middlemen.</p>
+        </details>
+        <details class="faq">
+          <summary>How do I start a trade?</summary>
+          <p>Use the calculator above to pick your amount and delivery method, click <strong>Copy Order Message</strong>, and DM me on Discord. We'll open a ticket with Halal, Jace, or Astro and finish the deal smoothly.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="footer-cta">
+      <h2>Ready to Buy Clean Robux?</h2>
+      <p>DM on Discord with your amount, preferred method (Gamepass / Account / Payouts), and which MM you want (Halal / Jace / Astro).</p>
+      <div class="hero-actions" style="justify-content:center;">
+        <button class="btn btn-primary" onclick="copyDiscord()">
+          Copy Discord: <span id="discordTagBtn">cookie.cherry</span>
+        </button>
+        <a id="discordInviteBtn" href="#" target="_blank" rel="noopener" class="btn btn-ghost" style="display:none;">
+          Join Discord Server
+        </a>
+      </div>
+    </section>
+
+    <div class="footer-meta">
+      Clean Game Payouts • Stock &amp; Rate live via <code>config.js</code>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Copied to clipboard!</div>
+
+  <script src="config.js"></script>
+  <script>
+    const CFG = window.SHOP_CONFIG || {
+      brandName: "Clean Robux",
+      tagline: "Clean payout Robux directly from game revenue",
+      stockDisplay: "650K+",
+      stockMaxK: 650,
+      ratePer1K: 3.9,
+      isOnline: true,
+      lastUpdated: "Live Now",
+      cryptoCoins: ["USDT", "LTC", "SOL", "BTC", "ETH"],
+      middlemen: [
+        { name: "Halal", role: "Trusted MM", desc: "Verified escrow middleman." },
+        { name: "Jace",  role: "Trusted MM", desc: "Verified escrow middleman." },
+        { name: "Astro", role: "Trusted MM", desc: "Verified escrow middleman." }
+      ],
+      discordUsername: "cookie.cherry",
+      discordInviteUrl: ""
+    };
+
+    // Hydrate UI from config.js
+    document.getElementById("navBrand").textContent = CFG.brandName;
+    document.getElementById("heroTagline").textContent =
+      CFG.tagline + ". Pick Account, Gamepass, or Group Payouts — secured strictly with Halal, Jace, or Astro MM.";
+    document.getElementById("stockVal").textContent = CFG.stockDisplay;
+    document.getElementById("updatedBadge").textContent = CFG.lastUpdated;
+    document.getElementById("rateVal").textContent = `$${Number(CFG.ratePer1K).toFixed(2)} / 1K`;
+    document.getElementById("sumRate").textContent = `$${Number(CFG.ratePer1K).toFixed(2)} / 1K`;
+    document.getElementById("discordTagBtn").textContent = CFG.discordUsername;
+
+    if (!CFG.isOnline) {
+      const pill = document.getElementById("statusPill");
+      pill.classList.add("away");
+      document.getElementById("statusText").textContent = "RESTOCKING / AWAY • LEAVE A DM";
+    }
+
+    if (CFG.discordInviteUrl) {
+      const inv = document.getElementById("discordInviteBtn");
+      inv.href = CFG.discordInviteUrl;
+      inv.style.display = "inline-flex";
+    }
+
+    // Render MM list
+    document.getElementById("mmList").innerHTML = (CFG.middlemen || []).map(m => `
+      <div class="mm-item">
+        <div class="mm-left">
+          <div class="mm-avatar">${m.name[0]}</div>
+          <div>
+            <div class="mm-name">${m.name}</div>
+            <div class="mm-desc">${m.desc}</div>
+          </div>
+        </div>
+        <span class="verified-badge">✓ ${m.role}</span>
+      </div>
+    `).join("");
+
+    // Render Crypto pills
+    document.getElementById("coinPills").innerHTML = (CFG.cryptoCoins || []).map(c => `
+      <span class="coin-pill"><span class="coin-dot"></span>${c}</span>
+    `).join("");
+
+    // Calculator logic
+    let currentMethod = "Account";
+    const kInput = document.getElementById("kInput");
+    const kSlider = document.getElementById("kSlider");
+    kInput.max = CFG.stockMaxK;
+    kSlider.max = CFG.stockMaxK;
+
+    function updateCalc(valK) {
+      let k = Math.max(1, Math.min(CFG.stockMaxK, parseInt(valK, 10) || 1));
+      kInput.value = k;
+      kSlider.value = k;
+
+      const total = (k * CFG.ratePer1K).toFixed(2);
+      const robux = k * 1000;
+      document.getElementById("totalUsd").textContent = `$${total}`;
+      document.getElementById("sumRobux").textContent = `${robux.toLocaleString()} R$`;
+      document.getElementById("sumMethod").textContent = currentMethod;
+
+      const gpNote = document.getElementById("gpNote");
+      if (currentMethod === "Gamepass") {
+        gpNote.classList.add("show");
+        document.getElementById("gpRaw").textContent = robux.toLocaleString();
+        document.getElementById("gpNet").textContent = Math.floor(robux * 0.7).toLocaleString();
+        document.getElementById("gpGross").textContent = Math.ceil(robux / 0.7).toLocaleString();
+      } else {
+        gpNote.classList.remove("show");
+      }
+
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.classList.toggle("active", parseInt(btn.dataset.k, 10) === k);
+      });
+    }
+
+    kInput.addEventListener("input", () => updateCalc(kInput.value));
+    kSlider.addEventListener("input", () => updateCalc(kSlider.value));
+
+    document.getElementById("presets").addEventListener("click", (e) => {
+      const btn = e.target.closest(".preset-btn");
+      if (btn) updateCalc(btn.dataset.k);
+    });
+
+    document.getElementById("methodTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      currentMethod = btn.dataset.method;
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+      updateCalc(kInput.value);
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => {
+        prompt("Copy this:", text);
+      });
+    }
+
+    function copyDiscord() {
+      copyText(CFG.discordUsername, `Copied Discord: ${CFG.discordUsername}`);
+    }
+
+    function copyOrder() {
+      const k = parseInt(kInput.value, 10) || 1;
+      const total = (k * CFG.ratePer1K).toFixed(2);
+      const msg = `Hey! I want to buy ${k}K Robux ($${total} Crypto) via ${currentMethod} using Halal/Jace/Astro MM.`;
+      copyText(msg, "Order message copied! Paste it in Discord.");
+    }
+
+    updateCalc(50);
+  </script>
+</body>
+</html>

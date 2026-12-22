@@ -51,5 +51,5 @@ window.SITE_CONFIG = {
   cryptos: ["USDT", "LTC", "SOL", "BTC", "ETH"],
 
   // Optional: External JSON analytics webhook/endpoint (leave empty for local browser tracking)
-  analyticsEndpoint: "https://cookie-analytics.choudharyabhinav3112.workers.dev/"
+  analyticsEndpoint: "https://cookie-analytics.choudharyabhinav3112.workers.dev"
 };

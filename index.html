@@ -388,6 +388,49 @@
       color: var(--text);
     }
 
+    .calc-group-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      background: var(--card-soft);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 10px 14px;
+      flex-wrap: wrap;
+    }
+
+    .calc-group-bar.show {
+      display: flex;
+    }
+
+    .calc-group-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .calc-group-title {
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .calc-group-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .calc-group-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
     .min-footnote {
       margin-top: 12px;
       font-size: 0.82rem;
@@ -823,6 +866,17 @@
           </div>
         </div>
 
+        <div class="calc-group-bar" id="calcGroupBar">
+          <div class="calc-group-info">
+            <span class="calc-group-title" id="calcGroupName">Sillycool Studios</span>
+            <span class="calc-group-sub">Join our Roblox group for 0% tax payouts (14d rule)</span>
+          </div>
+          <div class="calc-group-actions">
+            <a id="calcGroupOpenBtn" class="btn-primary btn-sm" href="https://www.roblox.com/communities/925992737/Sillycool-Studios#!" target="_blank" rel="noopener noreferrer">Join Group</a>
+            <button type="button" id="calcGroupCopyBtn" class="btn-soft btn-sm">Copy Link</button>
+          </div>
+        </div>
+
         <div class="min-footnote" id="calcMinNote">
           Minimum order for all methods is 50K Robux.
         </div>
@@ -1044,8 +1098,10 @@
       $("calcMinNote").textContent = "Minimum order for all methods is " + cfg.minOrderK + "K Robux.";
       $("minErrorText").textContent = "Minimum order is " + cfg.minOrderK + "K Robux. Please select " + cfg.minOrderK + "K or higher.";
 
-      // Group link
+      // Group links (Delivery card + Calculator Group tab)
       $("groupOpenBtn").href = cfg.groupUrl;
+      $("calcGroupOpenBtn").href = cfg.groupUrl;
+      if (cfg.groupName) $("calcGroupName").textContent = cfg.groupName;
 
       // Toast helper
       let toastTimer = null;
@@ -1072,6 +1128,7 @@
       }
 
       $("groupCopyBtn").addEventListener("click", () => copyText(cfg.groupUrl, "Group link"));
+      $("calcGroupCopyBtn").addEventListener("click", () => copyText(cfg.groupUrl, "Group link"));
 
       // Render Middlemen rows
       const mmList = $("mmList");
@@ -1098,7 +1155,7 @@
         openA.href = mm.url;
         openA.target = "_blank";
         openA.rel = "noopener noreferrer";
-        openA.textContent = "Open";
+        openA.textContent = "Join";
 
         const copyB = document.createElement("button");
         copyB.type = "button";
@@ -1151,6 +1208,9 @@
         presetBtns.forEach((btn) => {
           btn.classList.toggle("active", Number(btn.dataset.k) === k);
         });
+
+        // Show group join link bar when Group Payout is selected
+        $("calcGroupBar").classList.toggle("show", currentMethod === "group");
 
         // Update breakdown boxes
         if (currentMethod === "gamepass") {

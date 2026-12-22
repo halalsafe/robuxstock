@@ -3,39 +3,59 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Robux For Sale — Clean Game Payouts</title>
-<meta name="description" content="Clean payout Robux from game revenue. 650K+ live stock at $3.9/1K via Gamepass, Account, or Payouts. Crypto only. Halal, Jace, Astro MM only." />
+<title>Robux Info &amp; Delivery Guide</title>
+<meta name="description" content="Clean game-payout Robux info page: live stock, price calculator, Account / Gamepass / Group Payouts explained, and accepted MM & Crypto." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #06070a;
-    --bg-elev: #0c0e14;
-    --card: rgba(16, 19, 28, 0.78);
-    --card-solid: #10131c;
-    --card-hover: rgba(23, 28, 41, 0.92);
-    --border: rgba(255, 255, 255, 0.075);
-    --border-hi: rgba(255, 255, 255, 0.16);
-    --text: #f3f6fc;
-    --muted: #8b95ad;
-    --emerald: #10b981;
-    --emerald-soft: rgba(16, 185, 129, 0.14);
-    --emerald-glow: rgba(16, 185, 129, 0.35);
-    --blue: #3b82f6;
-    --blue-soft: rgba(59, 130, 246, 0.14);
-    --violet: #8b5cf6;
-    --amber: #f59e0b;
-    --radius-xl: 28px;
-    --radius-lg: 22px;
-    --radius-md: 16px;
-    --radius-pill: 999px;
+    --bg: #fff5f9;
+    --bg-2: #ffe8f2;
+    --card: rgba(255, 255, 255, 0.86);
+    --card-solid: #ffffff;
+    --card-soft: #fff0f6;
+    --border: rgba(236, 72, 153, 0.16);
+    --border-hi: rgba(236, 72, 153, 0.34);
+    --text: #331326;
+    --text-soft: #6e455c;
+    --muted: #986b83;
+    --pink: #ec4899;
+    --pink-deep: #db2777;
+    --pink-hot: #f43f8e;
+    --pink-light: #fbcfe8;
+    --pink-wash: rgba(236, 72, 153, 0.11);
+    --rose-glow: rgba(236, 72, 153, 0.28);
+    --plum: #a855f7;
+    --plum-wash: rgba(168, 85, 247, 0.12);
+    --mint: #10b981;
+    --mint-wash: rgba(16, 185, 129, 0.12);
+    --r-xl: 30px;
+    --r-lg: 24px;
+    --r-md: 18px;
+    --r-sm: 14px;
+    --r-pill: 999px;
+    --shadow: 0 18px 45px rgba(219, 39, 119, 0.09);
+    --shadow-hi: 0 22px 54px rgba(219, 39, 119, 0.15);
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    background: var(--bg);
+    background:
+      radial-gradient(circle at 12% 8%, rgba(244, 114, 182, 0.22), transparent 38%),
+      radial-gradient(circle at 88% 12%, rgba(232, 121, 249, 0.18), transparent 40%),
+      radial-gradient(circle at 50% 95%, rgba(251, 113, 133, 0.16), transparent 44%),
+      linear-gradient(180deg, #fff6fa 0%, #ffeef6 50%, #fff7fb 100%);
+    background-attachment: fixed;
     color: var(--text);
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.55;
@@ -44,684 +64,906 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Minimal Dark Scrollbar */
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.24); }
-
-  /* Ambient Curved Background Glows */
-  .bg-orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(110px);
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.42;
-  }
-  .orb-1 { width: 520px; height: 520px; top: -180px; left: -120px; background: radial-gradient(circle, rgba(16,185,129,0.34), transparent 70%); }
-  .orb-2 { width: 540px; height: 540px; top: 18%; right: -180px; background: radial-gradient(circle, rgba(59,130,246,0.28), transparent 70%); }
-  .orb-3 { width: 460px; height: 460px; bottom: -160px; left: 30%; background: radial-gradient(circle, rgba(139,92,246,0.22), transparent 70%); }
+  /* Custom Pink Scrollbar */
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: #ffeef6; }
+  ::-webkit-scrollbar-thumb { background: #f9a8d4; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #ec4899; }
 
   .wrap {
-    position: relative;
-    z-index: 1;
     max-width: 1120px;
     margin: 0 auto;
-    padding: 20px 20px 80px;
+    padding: 22px 20px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
   }
 
-  /* Floating Curved Glass Navbar */
-  .nav {
-    position: sticky;
-    top: 16px;
-    z-index: 50;
+  /* ================= TOP CURVED HEADER ================= */
+  .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
-    padding: 10px 14px 10px 20px;
-    background: rgba(12, 14, 21, 0.78);
+    gap: 16px;
+    padding: 12px 16px 12px 20px;
+    background: rgba(255, 255, 255, 0.84);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-    margin-bottom: 42px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-pill);
+    box-shadow: var(--shadow);
   }
+
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-weight: 800;
-    font-size: 15px;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    text-decoration: none;
+    gap: 12px;
+    min-width: 0;
   }
-  .brand-badge {
-    width: 32px;
-    height: 32px;
+
+  .mascot-badge {
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #10b981, #059669);
+    background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+    border: 2px solid #f472b6;
     display: grid;
     place-items: center;
-    box-shadow: 0 0 18px var(--emerald-glow);
     flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.22);
+    overflow: hidden;
   }
-  .nav-links {
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--text);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-pills {
     display: flex;
     align-items: center;
     gap: 6px;
   }
-  .nav-links a {
-    color: var(--muted);
+
+  .nav-pills a {
     text-decoration: none;
+    color: var(--text-soft);
     font-size: 13px;
-    font-weight: 600;
-    padding: 7px 14px;
-    border-radius: var(--radius-pill);
+    font-weight: 700;
+    padding: 8px 15px;
+    border-radius: var(--r-pill);
     transition: all 0.2s ease;
   }
-  .nav-links a:hover {
-    color: var(--text);
-    background: rgba(255, 255, 255, 0.06);
-  }
-  .nav-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--text);
-    color: #07090e;
-    font-weight: 700;
-    font-size: 13px;
-    padding: 9px 18px;
-    border-radius: var(--radius-pill);
-    border: none;
-    cursor: pointer;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-    text-decoration: none;
-  }
-  .nav-cta:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.16);
+
+  .nav-pills a:hover {
+    background: var(--pink-wash);
+    color: var(--pink-deep);
   }
 
-  /* Hero Section */
-  .hero {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 24px;
-    align-items: stretch;
-    margin-bottom: 56px;
-  }
-  .hero-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 12px 4px;
-  }
-  .live-pill {
+  .status-pill {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    width: fit-content;
-    padding: 6px 14px;
-    border-radius: var(--radius-pill);
-    background: var(--emerald-soft);
-    border: 1px solid rgba(16, 185, 129, 0.32);
-    color: #34d399;
+    padding: 8px 16px;
+    border-radius: var(--r-pill);
+    background: linear-gradient(135deg, #ec4899, #f43f8e);
+    color: #ffffff;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.03em;
-    margin-bottom: 18px;
+    letter-spacing: 0.02em;
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
-  .live-pill.away {
-    background: rgba(245, 158, 11, 0.14);
-    border-color: rgba(245, 158, 11, 0.35);
-    color: #fbbf24;
+
+  .status-pill.away {
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
   }
-  .pulse-dot {
+
+  .dot-live {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: currentColor;
-    box-shadow: 0 0 10px currentColor;
+    background: #ffffff;
+    box-shadow: 0 0 10px #ffffff;
     animation: pulse 1.8s infinite;
   }
+
   @keyframes pulse {
     0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(0.8); }
+    50% { opacity: 0.45; transform: scale(0.78); }
   }
 
-  h1 {
-    font-size: clamp(34px, 5vw, 54px);
-    font-weight: 800;
-    line-height: 1.07;
-    letter-spacing: -0.035em;
-    margin-bottom: 16px;
+  /* ================= SECTION 1: CALCULATOR + LIVE STOCK ================= */
+  .top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+    gap: 22px;
+    align-items: stretch;
   }
-  .grad-text {
-    background: linear-gradient(135deg, #ffffff 25%, #34d399 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: 26px;
+    box-shadow: var(--shadow);
   }
-  .hero-sub {
-    font-size: 16px;
-    color: var(--muted);
-    max-width: 520px;
-    margin-bottom: 26px;
-  }
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .btn {
+
+  .kicker {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 9px;
-    padding: 13px 22px;
-    border-radius: var(--radius-pill);
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition: all 0.2s ease;
-    text-decoration: none;
-    font-family: inherit;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, #10b981, #059669);
-    color: #03150e;
-    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.28);
-  }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 36px rgba(16, 185, 129, 0.4);
-  }
-  .btn-ghost {
-    background: var(--card);
-    color: var(--text);
-    border-color: var(--border-hi);
-  }
-  .btn-ghost:hover {
-    background: var(--card-hover);
-    transform: translateY(-2px);
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--pink-deep);
   }
 
-  /* Live Stock Bento Card */
-  .stock-card {
-    background: linear-gradient(160deg, rgba(19, 24, 37, 0.92), rgba(10, 12, 19, 0.96));
-    border: 1px solid var(--border-hi);
-    border-radius: var(--radius-xl);
-    padding: 26px;
+  /* Calculator Card */
+  .calc-card {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 20px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-    position: relative;
-    overflow: hidden;
-  }
-  .stock-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at top right, rgba(16,185,129,0.16), transparent 55%);
-    pointer-events: none;
-  }
-  .stock-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-  }
-  .kicker {
-    font-size: 11.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-  }
-  .stock-big {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: clamp(42px, 5.2vw, 58px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    color: #fff;
-    margin: 6px 0 4px;
-  }
-  .stock-big span {
-    color: var(--emerald);
-    font-size: 0.55em;
-    margin-left: 4px;
-  }
-  .stock-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    position: relative;
-  }
-  .mini-stat {
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 13px 15px;
-  }
-  .mini-stat .val {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 19px;
-    font-weight: 700;
-    color: var(--text);
-    margin-top: 3px;
-  }
-  .mini-stat .val.green { color: #34d399; }
-  .trust-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px 15px;
-    background: rgba(16, 185, 129, 0.08);
-    border: 1px solid rgba(16, 185, 129, 0.22);
-    border-radius: var(--radius-md);
-    font-size: 12.5px;
-    color: #a7f3d0;
-    position: relative;
   }
 
-  /* Section Headings */
-  .sec { margin-bottom: 58px; }
-  .sec-head {
+  .calc-header {
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 14px;
     flex-wrap: wrap;
-    margin-bottom: 22px;
   }
-  .sec-head h2 {
-    font-size: clamp(22px, 3vw, 30px);
-    font-weight: 800;
-    letter-spacing: -0.025em;
+
+  .calc-header h1 {
+    font-family: 'Quicksand', sans-serif;
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
     margin-top: 4px;
   }
-  .sec-head p {
-    color: var(--muted);
-    font-size: 14px;
-    max-width: 460px;
-  }
 
-  /* Delivery Methods Cards ("What Everything Means") */
-  .methods-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-  .m-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-  }
-  .m-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--border-hi);
-    background: var(--card-hover);
-  }
-  .m-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .m-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
-    display: grid;
-    place-items: center;
-    font-size: 20px;
-    border: 1px solid var(--border-hi);
-  }
-  .m-icon.acc { background: rgba(16, 185, 129, 0.14); color: #34d399; }
-  .m-icon.gp  { background: rgba(59, 130, 246, 0.14); color: #60a5fa; }
-  .m-icon.pay { background: rgba(139, 92, 246, 0.16); color: #a78bfa; }
-  .pill-tag {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-  .pill-tag.fast { background: var(--emerald-soft); color: #34d399; border-color: rgba(16,185,129,0.3); }
-  .m-card h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
-  .m-desc { font-size: 13.5px; color: var(--muted); }
-  .m-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
-    font-size: 12.8px;
-    color: #cbd5e1;
-  }
-  .m-list li { display: flex; align-items: flex-start; gap: 8px; }
-  .m-list li::before {
-    content: "✓";
-    color: var(--emerald);
-    font-weight: 800;
-    flex-shrink: 0;
-  }
-
-  /* Interactive Calculator Card */
-  .calc-box {
-    background: linear-gradient(155deg, rgba(16, 20, 31, 0.9), rgba(11, 13, 20, 0.95));
-    border: 1px solid var(--border-hi);
-    border-radius: var(--radius-xl);
-    padding: 28px;
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 26px;
-    align-items: center;
-  }
-  .calc-controls { display: flex; flex-direction: column; gap: 18px; }
-  .seg-tabs {
+  .rate-chip {
     display: inline-flex;
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    padding: 4px;
-    gap: 4px;
-    width: fit-content;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--r-pill);
+    background: var(--card-soft);
+    border: 1.5px solid var(--border-hi);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--pink-deep);
+    white-space: nowrap;
   }
+
+  /* Segmented Method Selector */
+  .seg-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 5px;
+    background: #fce7f3;
+    border-radius: var(--r-pill);
+    border: 1px solid rgba(236, 72, 153, 0.2);
+  }
+
   .seg-btn {
-    background: transparent;
-    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 12px;
+    border-radius: var(--r-pill);
     border: none;
-    padding: 8px 16px;
-    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-soft);
+    font-family: inherit;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    font-family: inherit;
-    transition: all 0.18s ease;
+    transition: all 0.2s ease;
+    white-space: nowrap;
   }
+
+  .seg-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  .seg-btn:hover {
+    color: var(--pink-deep);
+  }
+
   .seg-btn.active {
-    background: var(--text);
-    color: #07090e;
+    background: linear-gradient(135deg, #ec4899, #f43f8e);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.32);
   }
+
+  /* Slider + Numeric Input */
+  .amt-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
   .amt-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
   }
-  .amt-input-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px solid var(--border-hi);
-    border-radius: var(--radius-md);
-    padding: 8px 14px;
-  }
-  .amt-input-wrap input {
-    width: 96px;
-    background: transparent;
-    border: none;
-    color: #fff;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 20px;
+
+  .amt-label {
+    font-size: 13px;
     font-weight: 700;
-    outline: none;
-    text-align: right;
-  }
-  .amt-input-wrap span {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--emerald);
-    font-weight: 700;
-    font-size: 14px;
-  }
-  input[type="range"] {
-    -webkit-appearance: none;
-    width: 100%;
-    height: 8px;
-    border-radius: 99px;
-    background: rgba(255, 255, 255, 0.1);
-    outline: none;
-  }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--emerald);
-    border: 3px solid #06070a;
-    cursor: pointer;
-    box-shadow: 0 0 14px var(--emerald-glow);
-  }
-  .presets { display: flex; flex-wrap: wrap; gap: 8px; }
-  .preset-btn {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    border-radius: var(--radius-pill);
-    padding: 6px 14px;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: 'JetBrains Mono', monospace;
-    transition: all 0.16s ease;
-  }
-  .preset-btn:hover, .preset-btn.active {
-    background: var(--emerald-soft);
-    border-color: rgba(16, 185, 129, 0.45);
-    color: #34d399;
+    color: var(--text-soft);
   }
 
-  .calc-summary {
-    background: rgba(6, 7, 11, 0.72);
+  .amt-input-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 1.5px solid var(--border-hi);
+    border-radius: var(--r-pill);
+    padding: 6px 14px;
+    box-shadow: inset 0 2px 6px rgba(236, 72, 153, 0.06);
+  }
+
+  .amt-input-pill input {
+    width: 78px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: right;
+  }
+
+  .amt-input-pill span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--pink-deep);
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 10px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #fbcfe8, #f9a8d4);
+    outline: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ec4899, #db2777);
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 14px rgba(219, 39, 119, 0.45);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.08);
+  }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .preset-btn {
+    padding: 6px 14px;
+    border-radius: var(--r-pill);
+    border: 1.5px solid var(--border);
+    background: #ffffff;
+    color: var(--text-soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .preset-btn:hover,
+  .preset-btn.active {
+    background: var(--pink-wash);
+    border-color: var(--pink);
+    color: var(--pink-deep);
+  }
+
+  /* Calculator Output Bar */
+  .calc-result {
+    background: linear-gradient(135deg, #fff0f6 0%, #fce7f3 100%);
+    border: 1.5px solid rgba(236, 72, 153, 0.24);
+    border-radius: var(--r-lg);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .result-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .price-big {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(32px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .result-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    font-size: 12.5px;
+    color: var(--text-soft);
+  }
+
+  .result-meta strong {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--pink-deep);
+    font-size: 14px;
+  }
+
+  /* Clean Gamepass Tax Breakdown (No Broken Emojis!) */
+  .gp-breakdown {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(236, 72, 153, 0.3);
+  }
+
+  .gp-breakdown.show {
+    display: grid;
+  }
+
+  .gp-stat {
+    background: rgba(255, 255, 255, 0.85);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 22px;
+    border-radius: var(--r-sm);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .gp-stat span {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .gp-stat b {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .gp-stat b.pink {
+    color: var(--pink-deep);
+  }
+
+  /* ================= LIVE STOCK SIDE CARD ================= */
+  .stock-card {
+    background: linear-gradient(155deg, #ec4899 0%, #db2777 55%, #be185d 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--r-xl);
+    padding: 26px;
+    box-shadow: 0 22px 50px rgba(219, 39, 119, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stock-card::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.25), transparent 70%);
+    top: -90px;
+    right: -70px;
+    pointer-events: none;
+  }
+
+  .stock-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+  }
+
+  .stock-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .stock-tag {
+    padding: 5px 12px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .stock-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    position: relative;
+  }
+
+  .stock-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(42px, 5vw, 54px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: #ffffff;
+  }
+
+  .stock-num small {
+    font-size: 0.45em;
+    opacity: 0.88;
+    margin-left: 4px;
+  }
+
+  .stock-desc {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.88);
+    margin-top: 6px;
+  }
+
+  .girl-art {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 12px 28px rgba(131, 24, 67, 0.25);
+  }
+
+  .stock-minis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    position: relative;
+  }
+
+  .s-mini {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: var(--r-md);
+    padding: 12px 14px;
+  }
+
+  .s-mini span {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .s-mini strong {
+    display: block;
+    margin-top: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .stock-foot {
+    padding: 12px 14px;
+    border-radius: var(--r-md);
+    background: rgba(80, 7, 36, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #fce7f3;
+    position: relative;
+  }
+
+  .stock-foot b {
+    color: #ffffff;
+  }
+
+  /* ================= SECTION HEADERS ================= */
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 0 4px;
+    margin-bottom: -10px;
+  }
+
+  .sec-head h2 {
+    font-family: 'Quicksand', sans-serif;
+    font-size: clamp(22px, 2.8vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-top: 2px;
+  }
+
+  .sec-head p {
+    font-size: 13.5px;
+    color: var(--text-soft);
+    max-width: 460px;
+  }
+
+  /* ================= SECTION 2: 3 EXPLANATION CARDS ================= */
+  .methods-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .m-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 24px;
+    box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
     gap: 14px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
   }
-  .sum-price {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 40px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: #fff;
-    line-height: 1.05;
+
+  .m-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hi);
+    border-color: var(--border-hi);
   }
-  .sum-lines {
+
+  .m-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .m-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .m-icon.acc {
+    background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+    color: var(--pink-deep);
+    border: 1.5px solid rgba(236, 72, 153, 0.28);
+  }
+
+  .m-icon.gp {
+    background: linear-gradient(135deg, #f3e8ff, #e9d5ff);
+    color: #9333ea;
+    border: 1.5px solid rgba(168, 85, 247, 0.28);
+  }
+
+  .m-icon.grp {
+    background: linear-gradient(135deg, #ffe4e6, #fecdd3);
+    color: #e11d48;
+    border: 1.5px solid rgba(244, 63, 94, 0.28);
+  }
+
+  .m-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: var(--r-pill);
+    background: var(--card-soft);
+    color: var(--pink-deep);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .m-card h3 {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .m-desc {
+    font-size: 13.5px;
+    color: var(--text-soft);
+  }
+
+  .m-desc strong {
+    color: var(--text);
+  }
+
+  .m-points {
+    list-style: none;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 12px 0;
+    padding-top: 12px;
     border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
     font-size: 13px;
+    color: var(--text-soft);
+    flex: 1;
   }
-  .sum-line {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    color: var(--muted);
-  }
-  .sum-line b { color: var(--text); font-family: 'JetBrains Mono', monospace; }
-  .gp-note {
-    font-size: 12px;
-    color: #93c5fd;
-    background: var(--blue-soft);
-    border: 1px solid rgba(59, 130, 246, 0.25);
-    padding: 9px 12px;
-    border-radius: 12px;
-    display: none;
-  }
-  .gp-note.show { display: block; }
 
-  /* Trust & Payment Split */
-  .split-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
+  .m-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
   }
-  .panel {
+
+  .m-check {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--pink-wash);
+    color: var(--pink-deep);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Group Action Buttons inside Group Payouts card */
+  .group-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(236, 72, 153, 0.25);
+  }
+
+  .btn-pink {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border-radius: var(--r-pill);
+    background: linear-gradient(135deg, #ec4899, #f43f8e);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.28);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .btn-pink:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(236, 72, 153, 0.4);
+  }
+
+  .btn-copy-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1.5px solid var(--border-hi);
+    color: var(--pink-deep);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+  }
+
+  .btn-copy-icon:hover {
+    background: var(--card-soft);
+    transform: translateY(-2px);
+  }
+
+  /* ================= SECTION 3: MM & CRYPTO ================= */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .info-panel {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 24px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: 26px;
+    box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
     gap: 16px;
   }
-  .mm-list { display: flex; flex-direction: column; gap: 10px; }
-  .mm-item {
+
+  .info-panel h3 {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 2px;
+  }
+
+  .mm-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mm-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 13px 15px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    padding: 12px 15px;
+    border-radius: var(--r-md);
+    background: #ffffff;
+    border: 1.5px solid var(--border);
   }
-  .mm-left { display: flex; align-items: center; gap: 12px; }
+
+  .mm-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
   .mm-avatar {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(59,130,246,0.22));
-    border: 1px solid rgba(16,185,129,0.35);
+    background: linear-gradient(135deg, #fce7f3, #f9a8d4);
+    color: var(--pink-deep);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
     display: grid;
     place-items: center;
-    font-weight: 800;
-    color: #34d399;
-    font-size: 14px;
+    flex-shrink: 0;
   }
-  .mm-name { font-weight: 700; font-size: 14.5px; }
-  .mm-desc { font-size: 12px; color: var(--muted); }
-  .verified-badge {
-    font-size: 11px;
+
+  .mm-name {
     font-weight: 700;
-    color: #34d399;
-    background: var(--emerald-soft);
-    border: 1px solid rgba(16,185,129,0.3);
-    padding: 4px 10px;
-    border-radius: var(--radius-pill);
+    font-size: 14.5px;
+    color: var(--text);
+  }
+
+  .mm-note {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .mm-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: var(--r-pill);
+    background: var(--pink-wash);
+    color: var(--pink-deep);
+    font-size: 11.5px;
+    font-weight: 700;
     white-space: nowrap;
   }
-  .crypto-pills {
+
+  .coin-grid {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
   }
+
   .coin-pill {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 10px 16px;
-    border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border-hi);
+    border-radius: var(--r-pill);
+    background: #ffffff;
+    border: 1.5px solid var(--border-hi);
     font-family: 'JetBrains Mono', monospace;
-    font-weight: 700;
     font-size: 13px;
+    font-weight: 700;
     color: var(--text);
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.06);
   }
+
   .coin-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--emerald);
+    background: linear-gradient(135deg, #ec4899, #a855f7);
   }
-  .notice-box {
+
+  .policy-note {
     margin-top: auto;
-    padding: 13px 15px;
-    border-radius: var(--radius-md);
-    background: rgba(245, 158, 11, 0.08);
-    border: 1px solid rgba(245, 158, 11, 0.24);
-    color: #fde68a;
-    font-size: 12.8px;
+    padding: 14px 16px;
+    border-radius: var(--r-md);
+    background: #fff0f6;
+    border: 1.5px solid rgba(236, 72, 153, 0.24);
+    font-size: 13px;
+    color: var(--text-soft);
   }
 
-  /* Expandable FAQ */
-  .faq-list { display: flex; flex-direction: column; gap: 10px; }
-  details.faq {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 16px 20px;
-    transition: border-color 0.2s ease, background 0.2s ease;
-  }
-  details.faq[open] {
-    border-color: var(--border-hi);
-    background: var(--card-hover);
-  }
-  details.faq summary {
-    list-style: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-weight: 700;
-    font-size: 14.5px;
-  }
-  details.faq summary::-webkit-details-marker { display: none; }
-  details.faq summary::after {
-    content: "+";
-    font-size: 20px;
-    color: var(--muted);
-    font-weight: 500;
-    transition: transform 0.2s ease;
-  }
-  details.faq[open] summary::after {
-    transform: rotate(45deg);
-    color: var(--emerald);
-  }
-  details.faq p {
-    margin-top: 12px;
-    font-size: 13.5px;
-    color: var(--muted);
-    line-height: 1.65;
-  }
-
-  /* Footer CTA */
-  .footer-cta {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.12));
-    border: 1px solid var(--border-hi);
-    border-radius: var(--radius-xl);
-    padding: 34px 28px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-  }
-  .footer-cta h2 { font-size: clamp(22px, 3vw, 28px); font-weight: 800; letter-spacing: -0.02em; }
-  .footer-cta p { color: var(--muted); font-size: 14px; max-width: 500px; }
-  .footer-meta {
-    margin-top: 26px;
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
+  .policy-note strong {
+    color: var(--pink-deep);
   }
 
   /* Toast */
@@ -729,382 +971,465 @@
     position: fixed;
     bottom: 24px;
     left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: #111827;
-    color: #fff;
-    border: 1px solid rgba(16, 185, 129, 0.5);
-    padding: 11px 20px;
-    border-radius: var(--radius-pill);
+    transform: translateX(-50%) translateY(18px);
+    background: #331326;
+    color: #ffffff;
+    border: 1.5px solid #f472b6;
+    padding: 10px 20px;
+    border-radius: var(--r-pill);
     font-size: 13px;
-    font-weight: 600;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+    font-weight: 700;
+    box-shadow: 0 14px 32px rgba(51, 19, 38, 0.32);
     opacity: 0;
     pointer-events: none;
-    transition: all 0.25s ease;
+    transition: all 0.24s ease;
     z-index: 100;
   }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  @media (max-width: 900px) {
-    .hero, .calc-box, .split-grid { grid-template-columns: 1fr; }
-    .methods-grid { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 960px) {
+    .top-grid,
+    .methods-grid,
+    .bottom-grid {
+      grid-template-columns: 1fr;
+    }
+    .nav-pills {
+      display: none;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .wrap {
+      padding: 14px 14px 48px;
+      gap: 20px;
+    }
+    .card,
+    .stock-card,
+    .info-panel,
+    .m-card {
+      padding: 20px;
+      border-radius: 24px;
+    }
+    .seg-btn {
+      font-size: 12px;
+      padding: 9px 6px;
+    }
+    .gp-breakdown.show {
+      grid-template-columns: 1fr;
+    }
+    .stock-hero {
+      flex-direction: row;
+    }
+    .girl-art {
+      width: 78px;
+      height: 78px;
+    }
   }
 </style>
 </head>
 <body>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
-  <div class="bg-orb orb-3"></div>
-
   <div class="wrap">
-    <!-- Floating Curved Navbar -->
-    <nav class="nav">
-      <a href="#" class="brand">
-        <span class="brand-badge">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#03150e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
-        </span>
-        <span id="navBrand">Clean Robux</span>
-      </a>
-      <div class="nav-links">
-        <a href="#methods">Delivery Explained</a>
+    <!-- Top Curved Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="mascot-badge" aria-hidden="true">
+          <!-- Cute Mini Bow/Heart Icon -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 20.5C12 20.5 4 15.2 4 9.5C4 6.8 6.1 4.8 8.6 4.8C10.2 4.8 11.4 5.6 12 6.8C12.6 5.6 13.8 4.8 15.4 4.8C17.9 4.8 20 6.8 20 9.5C20 15.2 12 20.5 12 20.5Z" fill="#ec4899"/>
+            <path d="M9 8.5C8 8.5 7.2 9.2 7.2 10.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span id="brandName" class="brand-title">Sillycool Robux</span>
+          <span id="brandSub" class="brand-sub">Clean game-payout Robux guide &amp; live stock</span>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Quick sections">
         <a href="#calculator">Calculator</a>
+        <a href="#guide">Delivery Guide</a>
         <a href="#trust">MM &amp; Crypto</a>
-        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div id="statusPill" class="status-pill">
+        <span class="dot-live"></span>
+        <span id="statusText">In Stock</span>
       </div>
-      <button class="nav-cta" onclick="copyDiscord()">
-        <span>Buy via Discord</span>
-      </button>
-    </nav>
+    </header>
 
-    <!-- Hero + Live Stock Card -->
-    <section class="hero">
-      <div class="hero-left">
-        <div id="statusPill" class="live-pill">
-          <span class="pulse-dot"></span>
-          <span id="statusText">ONLINE &amp; SELLING • CLEAN GAME PAYOUTS</span>
-        </div>
-        <h1><span class="grad-text">Robux For Sale</span><br />Clean, Fast &amp; Safe.</h1>
-        <p id="heroTagline" class="hero-sub">
-          100% clean payout Robux directly from Roblox game revenue. Pick Account, Gamepass, or Group Payouts — secured strictly with Halal, Jace, or Astro MM.
-        </p>
-        <div class="hero-actions">
-          <a href="#calculator" class="btn btn-primary">Calculate Order</a>
-          <a href="#methods" class="btn btn-ghost">How Delivery Works</a>
-        </div>
-      </div>
-
-      <div class="stock-card">
-        <div class="stock-top">
-          <span class="kicker">Live Available Stock</span>
-          <span id="updatedBadge" class="pill-tag fast">Live Now</span>
-        </div>
-        <div>
-          <div class="stock-big"><span id="stockVal" style="color:#fff;font-size:1em;margin:0;">650K+</span><span>R$</span></div>
-          <div style="font-size:13px;color:var(--muted);">Clean developer payout balance ready to deliver</div>
-        </div>
-        <div class="stock-grid">
-          <div class="mini-stat">
-            <div class="kicker">Current Rate</div>
-            <div id="rateVal" class="val green">$3.90 / 1K</div>
-          </div>
-          <div class="mini-stat">
-            <div class="kicker">Payment</div>
-            <div class="val">Crypto Only</div>
-          </div>
-        </div>
-        <div class="trust-strip">
-          <span>Verified Middleman Only</span>
-          <strong style="color:#fff;">Halal • Jace • Astro</strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- Delivery Methods Explained -->
-    <section id="methods" class="sec">
-      <div class="sec-head">
-        <div>
-          <div class="kicker" style="color:#34d399;">No Confusion</div>
-          <h2>What Each Delivery Method Means</h2>
-        </div>
-        <p>Pick whichever option fits your trade. Every method uses the same clean game-payout Robux.</p>
-      </div>
-
-      <div class="methods-grid">
-        <div class="m-card">
-          <div class="m-head">
-            <div class="m-icon acc">👤</div>
-            <span class="pill-tag fast">Instant • No Pending</span>
-          </div>
-          <h3>Account Delivery</h3>
-          <p class="m-desc">
-            <strong>I give you the Roblox account</strong> pre-loaded with your exact Robux balance already sitting on it.
-          </p>
-          <ul class="m-list">
-            <li>Zero 5-day Roblox pending wait</li>
-            <li>Full login handover (change password &amp; email right away)</li>
-            <li>Spend, gift gamepasses, or trade immediately</li>
-          </ul>
-        </div>
-
-        <div class="m-card">
-          <div class="m-head">
-            <div class="m-icon gp">🎟️</div>
-            <span class="pill-tag">Direct to Your Main</span>
-          </div>
-          <h3>Gamepass Delivery</h3>
-          <p class="m-desc">
-            You create a <strong>Gamepass</strong> on your own Roblox experience, send me the link, and I buy it directly.
-          </p>
-          <ul class="m-list">
-            <li>Stays on your main Roblox account</li>
-            <li>Standard Roblox pending time (~5 days)</li>
-            <li>Note: Roblox takes a 30% marketplace fee on gamepasses</li>
-          </ul>
-        </div>
-
-        <div class="m-card">
-          <div class="m-head">
-            <div class="m-icon pay">⚡</div>
-            <span class="pill-tag">Group Funds</span>
-          </div>
-          <h3>Group Payouts</h3>
-          <p class="m-desc">
-            Sent straight from <strong>my Roblox group's clean game revenue</strong> directly into your main account balance.
-          </p>
-          <ul class="m-list">
-            <li>0% Roblox marketplace tax taken</li>
-            <li>Instant once your account meets Roblox's 14-day group join timer</li>
-            <li>Best for repeat buyers &amp; bulk orders</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Price Calculator -->
-    <section id="calculator" class="sec">
-      <div class="sec-head">
-        <div>
-          <div class="kicker" style="color:#60a5fa;">Instant Quote</div>
-          <h2>Robux Price Calculator</h2>
-        </div>
-        <p>Choose your delivery method and amount to get your exact crypto total and a ready-to-send order message.</p>
-      </div>
-
-      <div class="calc-box">
-        <div class="calc-controls">
+    <!-- SECTION 1: CALCULATOR + LIVE STOCK SIDE BY SIDE -->
+    <section id="calculator" class="top-grid">
+      <!-- Left: Calculator -->
+      <div class="card calc-card">
+        <div class="calc-header">
           <div>
-            <div class="kicker" style="margin-bottom:8px;">1. Select Delivery Method</div>
-            <div class="seg-tabs" id="methodTabs">
-              <button class="seg-btn active" data-method="Account">Account</button>
-              <button class="seg-btn" data-method="Gamepass">Gamepass</button>
-              <button class="seg-btn" data-method="Payouts">Group Payouts</button>
-            </div>
+            <span class="kicker">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+              Price Estimator
+            </span>
+            <h1>Robux Calculator</h1>
           </div>
-
-          <div>
-            <div class="amt-row" style="margin-bottom:10px;">
-              <span class="kicker">2. Robux Amount (in K)</span>
-              <div class="amt-input-wrap">
-                <input id="kInput" type="number" min="1" max="650" step="1" value="50" />
-                <span>K R$</span>
-              </div>
-            </div>
-            <input id="kSlider" type="range" min="1" max="650" step="1" value="50" />
-          </div>
-
-          <div class="presets" id="presets">
-            <button class="preset-btn" data-k="5">5K</button>
-            <button class="preset-btn" data-k="10">10K</button>
-            <button class="preset-btn" data-k="25">25K</button>
-            <button class="preset-btn active" data-k="50">50K</button>
-            <button class="preset-btn" data-k="100">100K</button>
-            <button class="preset-btn" data-k="250">250K</button>
-          </div>
+          <div id="rateChip" class="rate-chip">$3.90 / 1K</div>
         </div>
 
-        <div class="calc-summary">
-          <div class="kicker">Estimated Crypto Total</div>
-          <div id="totalUsd" class="sum-price">$195.00</div>
-          <div class="sum-lines">
-            <div class="sum-line"><span>Robux Amount</span><b id="sumRobux">50,000 R$</b></div>
-            <div class="sum-line"><span>Rate</span><b id="sumRate">$3.90 / 1K</b></div>
-            <div class="sum-line"><span>Delivery Via</span><b id="sumMethod">Account</b></div>
-            <div class="sum-line"><span>Middleman</span><b>Halal / Jace / Astro</b></div>
-          </div>
-          <div id="gpNote" class="gp-note">
-            Gamepass info: After Roblox's 30% fee, a <strong id="gpRaw">50,000</strong> R$ pass nets <strong id="gpNet">35,000</strong> R$ (or list at <strong id="gpGross">71,429</strong> R$ to receive the full amount).
-          </div>
-          <button class="btn btn-primary" style="width:100%;" onclick="copyOrder()">
-            Copy Order Message
+        <!-- Method Switcher -->
+        <div class="seg-wrap" id="methodTabs" role="tablist">
+          <button type="button" class="seg-btn active" data-method="Account">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.5-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>
+            Account
+          </button>
+          <button type="button" class="seg-btn" data-method="Gamepass">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/></svg>
+            Gamepass
+          </button>
+          <button type="button" class="seg-btn" data-method="Group Payouts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            Group
           </button>
         </div>
-      </div>
-    </section>
 
-    <!-- Trusted Middlemen & Crypto -->
-    <section id="trust" class="sec">
-      <div class="split-grid">
-        <div class="panel">
+        <!-- Slider + Input -->
+        <div class="amt-box">
+          <div class="amt-row">
+            <span class="amt-label">Select Robux Amount</span>
+            <div class="amt-input-pill">
+              <input id="kInput" type="number" min="1" max="650" step="1" value="50" aria-label="Robux amount in thousands" />
+              <span>K R$</span>
+            </div>
+          </div>
+          <input id="kSlider" type="range" min="1" max="650" step="1" value="50" aria-label="Robux slider" />
+          <div class="presets" id="presets">
+            <button type="button" class="preset-btn" data-k="5">5K</button>
+            <button type="button" class="preset-btn" data-k="10">10K</button>
+            <button type="button" class="preset-btn" data-k="25">25K</button>
+            <button type="button" class="preset-btn active" data-k="50">50K</button>
+            <button type="button" class="preset-btn" data-k="100">100K</button>
+            <button type="button" class="preset-btn" data-k="250">250K</button>
+          </div>
+        </div>
+
+        <!-- Clean Result Output -->
+        <div class="calc-result">
+          <div class="result-top">
+            <div>
+              <div class="kicker" style="margin-bottom:4px;">Total in Crypto</div>
+              <div id="totalUsd" class="price-big">$195.00</div>
+            </div>
+            <div class="result-meta">
+              <span>Amount: <strong id="sumRobux">50,000 R$</strong></span>
+              <span>Method: <strong id="sumMethod">Account</strong></span>
+            </div>
+          </div>
+
+          <!-- Clean Gamepass 30% Tax Info -->
+          <div id="gpBreakdown" class="gp-breakdown">
+            <div class="gp-stat">
+              <span>You Receive After 30% Tax</span>
+              <b id="gpNet">35,000 R$</b>
+            </div>
+            <div class="gp-stat">
+              <span>List Pass At (To Get Full)</span>
+              <b id="gpGross" class="pink">71,429 R$</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Stock Side Card -->
+      <aside class="stock-card">
+        <div class="stock-head">
+          <span class="stock-kicker">Live Stock</span>
+          <span id="updatedBadge" class="stock-tag">Live Now</span>
+        </div>
+
+        <div class="stock-hero">
           <div>
-            <div class="kicker" style="color:#34d399;">Escrow Safety</div>
-            <h3 style="font-size:20px;margin-top:4px;">Accepted Middlemen Only</h3>
+            <div class="stock-num"><span id="stockVal">650K+</span><small>R$</small></div>
+            <div class="stock-desc">Clean payout Robux directly from game revenue</div>
           </div>
-          <div id="mmList" class="mm-list"></div>
+
+          <!-- Crisp Illustrated Barbie-Style Girl Avatar SVG -->
+          <div class="girl-art" aria-hidden="true">
+            <svg width="78" height="78" viewBox="0 0 120 120" fill="none">
+              <!-- Soft hair back -->
+              <path d="M24 56C24 28 40 16 60 16C80 16 96 28 96 56C96 80 88 98 80 104H40C32 98 24 80 24 56Z" fill="#5b2140"/>
+              <!-- Hair highlights -->
+              <path d="M35 34C42 22 52 19 60 19C72 19 82 26 86 38" stroke="#f472b6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+              <!-- Cute pink bow on top -->
+              <path d="M60 22L45 14C42 13 40 16 42 20L46 26L60 22Z" fill="#f9a8d4"/>
+              <path d="M60 22L75 14C78 13 80 16 78 20L74 26L60 22Z" fill="#f9a8d4"/>
+              <circle cx="60" cy="22" r="4.5" fill="#ffffff"/>
+              <!-- Neck & Pink Top -->
+              <rect x="53" y="82" width="14" height="12" rx="6" fill="#fde2d8"/>
+              <path d="M34 108C36 94 46 89 60 89C74 89 84 94 86 108H34Z" fill="#fbcfe8"/>
+              <path d="M51 91C54 96 66 96 69 91" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Face -->
+              <ellipse cx="60" cy="59" rx="25" ry="26" fill="#ffe8df"/>
+              <!-- Bangs -->
+              <path d="M35 54C37 36 47 28 60 28C73 28 83 36 85 54C78 46 72 41 64 42C58 43 52 47 45 45C40 44 37 49 35 54Z" fill="#5b2140"/>
+              <!-- Eyes -->
+              <ellipse cx="49" cy="60" rx="3.4" ry="4.4" fill="#331326"/>
+              <ellipse cx="71" cy="60" rx="3.4" ry="4.4" fill="#331326"/>
+              <circle cx="50.2" cy="58.4" r="1.3" fill="#ffffff"/>
+              <circle cx="72.2" cy="58.4" r="1.3" fill="#ffffff"/>
+              <!-- Lashes -->
+              <path d="M44.5 57.5L47 56.2" stroke="#331326" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M75.5 57.5L73 56.2" stroke="#331326" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- Rosy Blush -->
+              <ellipse cx="43" cy="67" rx="4.8" ry="2.6" fill="#f472b6" opacity="0.45"/>
+              <ellipse cx="77" cy="67" rx="4.8" ry="2.6" fill="#f472b6" opacity="0.45"/>
+              <!-- Sweet Smile -->
+              <path d="M54.5 70.5C57.5 73.8 62.5 73.8 65.5 70.5" stroke="#db2777" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Sparkles -->
+              <path d="M18 30L20 35L25 37L20 39L18 44L16 39L11 37L16 35L18 30Z" fill="#ffffff" opacity="0.85"/>
+              <path d="M103 24L104.5 28L108.5 29.5L104.5 31L103 35L101.5 31L97.5 29.5L101.5 28L103 24Z" fill="#fbcfe8"/>
+            </svg>
+          </div>
         </div>
 
-        <div class="panel">
-          <div>
-            <div class="kicker" style="color:#60a5fa;">Fast Settlement</div>
-            <h3 style="font-size:20px;margin-top:4px;">Payment Method: Crypto</h3>
+        <div class="stock-minis">
+          <div class="s-mini">
+            <span>Rate</span>
+            <strong id="stockRate">$3.90 / 1K</strong>
           </div>
-          <p style="font-size:13.5px;color:var(--muted);">
-            All trades are settled in cryptocurrency for fast confirmation and zero chargeback risk.
-          </p>
-          <div id="coinPills" class="crypto-pills"></div>
-          <div class="notice-box">
-            <strong>Strict Policy:</strong> Crypto only — no PayPal, CashApp, or gift cards. Deals are strictly handled through <strong>Halal, Jace, or Astro</strong> only.
+          <div class="s-mini">
+            <span>Source</span>
+            <strong>Clean Payouts</strong>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="sec">
-      <div class="sec-head">
-        <div>
-          <div class="kicker">Quick Answers</div>
-          <h2>Frequently Asked Questions</h2>
+        <div class="stock-foot">
+          <span>Trusted MM Only</span>
+          <b>Halal • Jace • Astro</b>
         </div>
-      </div>
-      <div class="faq-list">
-        <details class="faq" open>
-          <summary>What does "Account" delivery actually mean?</summary>
-          <p>Instead of waiting 5 days for a Gamepass to pend, I hand over a Roblox account that already holds the exact Robux amount you bought. Once you receive it through the middleman, you change the password/email and spend or gift the Robux right away.</p>
-        </details>
-        <details class="faq">
-          <summary>Where does the Robux come from? Is it clean?</summary>
-          <p>Yes — 100% clean payout Robux earned directly from Roblox game revenue. No poisoned, stolen, or chargeback-risk Robux.</p>
-        </details>
-        <details class="faq">
-          <summary>Can we use a different middleman?</summary>
-          <p>No. For both your safety and mine, I strictly use <strong>Halal, Jace, or Astro</strong> only. Please don't ask to use unknown or personal middlemen.</p>
-        </details>
-        <details class="faq">
-          <summary>How do I start a trade?</summary>
-          <p>Use the calculator above to pick your amount and delivery method, click <strong>Copy Order Message</strong>, and DM me on Discord. We'll open a ticket with Halal, Jace, or Astro and finish the deal smoothly.</p>
-        </details>
-      </div>
+      </aside>
     </section>
 
-    <!-- Footer CTA -->
-    <section class="footer-cta">
-      <h2>Ready to Buy Clean Robux?</h2>
-      <p>DM on Discord with your amount, preferred method (Gamepass / Account / Payouts), and which MM you want (Halal / Jace / Astro).</p>
-      <div class="hero-actions" style="justify-content:center;">
-        <button class="btn btn-primary" onclick="copyDiscord()">
-          Copy Discord: <span id="discordTagBtn">cookie.cherry</span>
-        </button>
-        <a id="discordInviteBtn" href="#" target="_blank" rel="noopener" class="btn btn-ghost" style="display:none;">
-          Join Discord Server
-        </a>
+    <!-- SECTION 2: THE 3 DELIVERY EXPLANATIONS -->
+    <div id="guide" class="sec-head">
+      <div>
+        <span class="kicker">Delivery Guide</span>
+        <h2>What Account, Gamepass &amp; Group Mean</h2>
       </div>
-    </section>
-
-    <div class="footer-meta">
-      Clean Game Payouts • Stock &amp; Rate live via <code>config.js</code>
+      <p>Quick explanation of each delivery option so you know exactly how you receive your Robux.</p>
     </div>
+
+    <section class="methods-grid">
+      <!-- 1. Account -->
+      <article class="m-card">
+        <div class="m-top">
+          <div class="m-icon acc" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.5-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>
+          </div>
+          <span class="m-badge">Instant • No Pending</span>
+        </div>
+        <h3>Account</h3>
+        <p class="m-desc">
+          <strong>I give you a Roblox account</strong> that already has the exact Robux balance sitting on it.
+        </p>
+        <ul class="m-points">
+          <li>
+            <span class="m-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>No 5-day Roblox pending wait at all</span>
+          </li>
+          <li>
+            <span class="m-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Full login handover — change password &amp; email right away</span>
+          </li>
+          <li>
+            <span class="m-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Spend, gift gamepasses, or use immediately</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- 2. Gamepass -->
+      <article class="m-card">
+        <div class="m-top">
+          <div class="m-icon gp" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/></svg>
+          </div>
+          <span class="m-badge">Direct to Main</span>
+        </div>
+        <h3>Gamepass</h3>
+        <p class="m-desc">
+          <strong>You make a Gamepass</strong> on your own Roblox experience, send the link, and I purchase it.
+        </p>
+        <ul class="m-points">
+          <li>
+            <span class="m-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Goes straight to your own main account</span>
+          </li>
+          <li>
+            <span class="m-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Standard Roblox pending time (~5 days)</span>
+          </li>
+          <li>
+            <span class="m-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Roblox takes a 30% marketplace fee on passes</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- 3. Group Payouts + Group Link Button -->
+      <article class="m-card">
+        <div class="m-top">
+          <div class="m-icon grp" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+          </div>
+          <span class="m-badge">0% Tax • Group Funds</span>
+        </div>
+        <h3>Group Payouts</h3>
+        <p class="m-desc">
+          <strong>Paid straight from my Roblox group</strong> (<span id="groupNameInline">Sillycool Studios</span>) directly into your balance.
+        </p>
+        <ul class="m-points">
+          <li>
+            <span class="m-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>0% Roblox tax — you keep 100% of the Robux</span>
+          </li>
+          <li>
+            <span class="m-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Must be in the group for 14 days (Roblox rule)</span>
+          </li>
+          <li>
+            <span class="m-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span>Instant payout once your 14-day timer is up</span>
+          </li>
+        </ul>
+
+        <div class="group-actions">
+          <a id="groupLinkBtn" href="https://www.roblox.com/communities/925992737/Sillycool-Studios#!" target="_blank" rel="noopener noreferrer" class="btn-pink">
+            <span>Open Roblox Group</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <button type="button" class="btn-copy-icon" onclick="copyGroupLink()" title="Copy Group Link" aria-label="Copy Group Link">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 3: MIDDLEMAN & PAYMENT -->
+    <section id="trust" class="bottom-grid">
+      <!-- Accepted Middlemen -->
+      <div class="info-panel">
+        <div>
+          <span class="kicker">Escrow Only</span>
+          <h3>Accepted Middlemen</h3>
+        </div>
+        <div id="mmList" class="mm-list"></div>
+      </div>
+
+      <!-- Crypto Payment -->
+      <div class="info-panel">
+        <div>
+          <span class="kicker">Payment Method</span>
+          <h3>Crypto Only</h3>
+        </div>
+        <p style="font-size:13.5px; color:var(--text-soft);">
+          All deals are settled in cryptocurrency for fast, clean confirmations.
+        </p>
+        <div id="coinPills" class="coin-grid"></div>
+        <div class="policy-note">
+          <strong>Important:</strong> Strictly <strong>Halal, Jace, or Astro</strong> MM only and <strong>Crypto</strong> payment only (no PayPal, CashApp, or gift cards).
+        </div>
+      </div>
+    </section>
   </div>
 
-  <div id="toast" class="toast">Copied to clipboard!</div>
+  <div id="toast" class="toast">Copied!</div>
 
   <script src="config.js"></script>
   <script>
-    const CFG = window.SHOP_CONFIG || {
-      brandName: "Clean Robux",
-      tagline: "Clean payout Robux directly from game revenue",
+    const CFG = window.INFO_CONFIG || {
+      brandName: "Sillycool Robux",
+      subtitle: "Clean game-payout Robux guide & live stock",
       stockDisplay: "650K+",
       stockMaxK: 650,
       ratePer1K: 3.9,
       isOnline: true,
       lastUpdated: "Live Now",
+      groupName: "Sillycool Studios",
+      groupUrl: "https://www.roblox.com/communities/925992737/Sillycool-Studios#!",
       cryptoCoins: ["USDT", "LTC", "SOL", "BTC", "ETH"],
       middlemen: [
-        { name: "Halal", role: "Trusted MM", desc: "Verified escrow middleman." },
-        { name: "Jace",  role: "Trusted MM", desc: "Verified escrow middleman." },
-        { name: "Astro", role: "Trusted MM", desc: "Verified escrow middleman." }
-      ],
-      discordUsername: "cookie.cherry",
-      discordInviteUrl: ""
+        { name: "Halal", badge: "Verified MM", note: "Trusted escrow middleman" },
+        { name: "Jace",  badge: "Verified MM", note: "Trusted escrow middleman" },
+        { name: "Astro", badge: "Verified MM", note: "Trusted escrow middleman" }
+      ]
     };
 
-    // Hydrate UI from config.js
-    document.getElementById("navBrand").textContent = CFG.brandName;
-    document.getElementById("heroTagline").textContent =
-      CFG.tagline + ". Pick Account, Gamepass, or Group Payouts — secured strictly with Halal, Jace, or Astro MM.";
+    // Hydrate page from config.js
+    document.getElementById("brandName").textContent = CFG.brandName;
+    document.getElementById("brandSub").textContent = CFG.subtitle;
     document.getElementById("stockVal").textContent = CFG.stockDisplay;
     document.getElementById("updatedBadge").textContent = CFG.lastUpdated;
-    document.getElementById("rateVal").textContent = `$${Number(CFG.ratePer1K).toFixed(2)} / 1K`;
-    document.getElementById("sumRate").textContent = `$${Number(CFG.ratePer1K).toFixed(2)} / 1K`;
-    document.getElementById("discordTagBtn").textContent = CFG.discordUsername;
+    const rateFormatted = `$${Number(CFG.ratePer1K).toFixed(2)} / 1K`;
+    document.getElementById("rateChip").textContent = rateFormatted;
+    document.getElementById("stockRate").textContent = rateFormatted;
+    document.getElementById("groupNameInline").textContent = CFG.groupName;
+    document.getElementById("groupLinkBtn").href = CFG.groupUrl;
 
     if (!CFG.isOnline) {
-      const pill = document.getElementById("statusPill");
-      pill.classList.add("away");
-      document.getElementById("statusText").textContent = "RESTOCKING / AWAY • LEAVE A DM";
+      document.getElementById("statusPill").classList.add("away");
+      document.getElementById("statusText").textContent = "Restocking";
     }
 
-    if (CFG.discordInviteUrl) {
-      const inv = document.getElementById("discordInviteBtn");
-      inv.href = CFG.discordInviteUrl;
-      inv.style.display = "inline-flex";
-    }
-
-    // Render MM list
+    // Render Middlemen
+    const checkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
     document.getElementById("mmList").innerHTML = (CFG.middlemen || []).map(m => `
-      <div class="mm-item">
+      <div class="mm-row">
         <div class="mm-left">
           <div class="mm-avatar">${m.name[0]}</div>
           <div>
             <div class="mm-name">${m.name}</div>
-            <div class="mm-desc">${m.desc}</div>
+            <div class="mm-note">${m.note}</div>
           </div>
         </div>
-        <span class="verified-badge">✓ ${m.role}</span>
+        <span class="mm-pill">${checkSvg} ${m.badge}</span>
       </div>
     `).join("");
 
-    // Render Crypto pills
+    // Render Crypto Coins
     document.getElementById("coinPills").innerHTML = (CFG.cryptoCoins || []).map(c => `
       <span class="coin-pill"><span class="coin-dot"></span>${c}</span>
     `).join("");
 
-    // Calculator logic
+    // Calculator
     let currentMethod = "Account";
     const kInput = document.getElementById("kInput");
     const kSlider = document.getElementById("kSlider");
     kInput.max = CFG.stockMaxK;
     kSlider.max = CFG.stockMaxK;
 
-    function updateCalc(valK) {
-      let k = Math.max(1, Math.min(CFG.stockMaxK, parseInt(valK, 10) || 1));
+    function updateCalc(rawVal) {
+      let k = parseInt(rawVal, 10);
+      if (isNaN(k) || k < 1) k = 1;
+      if (k > CFG.stockMaxK) k = CFG.stockMaxK;
+
       kInput.value = k;
       kSlider.value = k;
 
-      const total = (k * CFG.ratePer1K).toFixed(2);
+      const usd = (k * CFG.ratePer1K).toFixed(2);
       const robux = k * 1000;
-      document.getElementById("totalUsd").textContent = `$${total}`;
+
+      document.getElementById("totalUsd").textContent = `$${usd}`;
       document.getElementById("sumRobux").textContent = `${robux.toLocaleString()} R$`;
       document.getElementById("sumMethod").textContent = currentMethod;
 
-      const gpNote = document.getElementById("gpNote");
+      const gpBox = document.getElementById("gpBreakdown");
       if (currentMethod === "Gamepass") {
-        gpNote.classList.add("show");
-        document.getElementById("gpRaw").textContent = robux.toLocaleString();
-        document.getElementById("gpNet").textContent = Math.floor(robux * 0.7).toLocaleString();
-        document.getElementById("gpGross").textContent = Math.ceil(robux / 0.7).toLocaleString();
+        gpBox.classList.add("show");
+        document.getElementById("gpNet").textContent = `${Math.floor(robux * 0.7).toLocaleString()} R$`;
+        document.getElementById("gpGross").textContent = `${Math.ceil(robux / 0.7).toLocaleString()} R$`;
       } else {
-        gpNote.classList.remove("show");
+        gpBox.classList.remove("show");
       }
 
       document.querySelectorAll(".preset-btn").forEach(btn => {
@@ -1133,24 +1458,18 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
     }
 
-    function copyText(text, msg) {
-      navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => {
-        prompt("Copy this:", text);
-      });
-    }
-
-    function copyDiscord() {
-      copyText(CFG.discordUsername, `Copied Discord: ${CFG.discordUsername}`);
-    }
-
-    function copyOrder() {
-      const k = parseInt(kInput.value, 10) || 1;
-      const total = (k * CFG.ratePer1K).toFixed(2);
-      const msg = `Hey! I want to buy ${k}K Robux ($${total} Crypto) via ${currentMethod} using Halal/Jace/Astro MM.`;
-      copyText(msg, "Order message copied! Paste it in Discord.");
+    function copyGroupLink() {
+      const url = CFG.groupUrl;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast("Group link copied!")).catch(() => {
+          prompt("Copy group link:", url);
+        });
+      } else {
+        prompt("Copy group link:", url);
+      }
     }
 
     updateCalc(50);

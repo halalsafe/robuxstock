@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="260" height="220" role="img" aria-label="Cookie Robux kawaii mascot">
+  <defs>
+    <linearGradient id="bgM" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe4f2"/>
+      <stop offset="100%" stop-color="#ffc2e2"/>
+    </linearGradient>
+    <linearGradient id="hairM" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff8ec7"/>
+      <stop offset="55%" stop-color="#ff5ca8"/>
+      <stop offset="100%" stop-color="#e03e8c"/>
+    </linearGradient>
+    <linearGradient id="hairHi" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffd6ec" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fff0f8" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="dressM" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff69b4"/>
+      <stop offset="100%" stop-color="#d81b78"/>
+    </linearGradient>
+    <linearGradient id="cookieG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7c888"/>
+      <stop offset="100%" stop-color="#d9944a"/>
+    </linearGradient>
+  </defs>
+  <rect width="260" height="220" rx="26" fill="url(#bgM)"/>
+  <!-- Soft pastel sparkles & hearts -->
+  <path d="M36 42 l4 -10 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 z" fill="#ffffff" opacity="0.9"/>
+  <path d="M218 48 l3 -7 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 z" fill="#ff4da6" opacity="0.55"/>
+  <path d="M48 168 c-6 -8 -16 -2 -12 7 c3 6 12 11 12 11 s9 -5 12 -11 c4 -9 -6 -15 -12 -7 z" fill="#ff74b8" opacity="0.55"/>
+  <circle cx="215" cy="158" r="7" fill="#fff" opacity="0.7"/>
+  <circle cx="228" cy="142" r="4" fill="#ff5ca8" opacity="0.45"/>
+
+  <!-- Cute Pastel Bunny Plush Friend on Left -->
+  <g transform="translate(36, 118)">
+    <ellipse cx="14" cy="12" rx="7" ry="18" transform="rotate(-14 14 12)" fill="#fff8fc" stroke="#ff8ec7" stroke-width="2.5"/>
+    <ellipse cx="14" cy="13" rx="3.2" ry="11" transform="rotate(-14 14 13)" fill="#ffb8dc"/>
+    <ellipse cx="32" cy="12" rx="7" ry="18" transform="rotate(14 32 12)" fill="#fff8fc" stroke="#ff8ec7" stroke-width="2.5"/>
+    <ellipse cx="32" cy="13" rx="3.2" ry="11" transform="rotate(14 32 13)" fill="#ffb8dc"/>
+    <ellipse cx="23" cy="40" rx="21" ry="18" fill="#fff8fc" stroke="#ff8ec7" stroke-width="2.5"/>
+    <circle cx="16" cy="39" r="2.6" fill="#4a1d35"/>
+    <circle cx="30" cy="39" r="2.6" fill="#4a1d35"/>
+    <ellipse cx="12" cy="44" rx="4" ry="2.2" fill="#ff9acb" opacity="0.7"/>
+    <ellipse cx="34" cy="44" rx="4" ry="2.2" fill="#ff9acb" opacity="0.7"/>
+    <path d="M20 43 q3 3 6 0" fill="none" stroke="#4a1d35" stroke-width="2" stroke-linecap="round"/>
+    <path d="M18 24 l5 4 l5 -4 l-1 7 l-4 -2 l-4 2 z" fill="#ff4da6"/>
+  </g>
+
+  <!-- Chibi Girl Back Hair -->
+  <path d="M84 92 C72 135 76 178 96 196 L168 196 C188 178 192 135 180 92 Z" fill="url(#hairM)" stroke="#7a1b4b" stroke-width="2.5"/>
+  <!-- Twin Pigtails -->
+  <path d="M84 78 C58 84 52 122 66 146 C74 152 84 142 86 124 Z" fill="url(#hairM)" stroke="#7a1b4b" stroke-width="2.5"/>
+  <path d="M180 78 C206 84 212 122 198 146 C190 152 180 142 178 124 Z" fill="url(#hairM)" stroke="#7a1b4b" stroke-width="2.5"/>
+
+  <!-- Body / Barbie Cardigan -->
+  <path d="M104 150 C96 164 94 188 98 206 L166 206 C170 188 168 164 160 150 Z" fill="url(#dressM)" stroke="#7a1b4b" stroke-width="2.5"/>
+  <path d="M118 150 L132 174 L146 150 Z" fill="#fff5fa" stroke="#7a1b4b" stroke-width="2"/>
+  <!-- Pink Bow on Collar -->
+  <path d="M132 162 L120 156 L120 168 Z M132 162 L144 156 L144 168 Z" fill="#ff2e93" stroke="#7a1b4b" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="132" cy="162" r="3.5" fill="#ffd1e8" stroke="#7a1b4b" stroke-width="1.5"/>
+
+  <!-- Neck & Face -->
+  <rect x="125" y="138" width="14" height="14" rx="6" fill="#ffe2d6" stroke="#7a1b4b" stroke-width="2"/>
+  <ellipse cx="132" cy="100" rx="44" ry="41" fill="#ffe8de" stroke="#7a1b4b" stroke-width="2.5"/>
+
+  <!-- Soft Anime Blush -->
+  <ellipse cx="102" cy="112" rx="8" ry="4.5" fill="#ff84bc" opacity="0.55"/>
+  <ellipse cx="162" cy="112" rx="8" ry="4.5" fill="#ff84bc" opacity="0.55"/>
+
+  <!-- Big Glossy Anime Eyes -->
+  <g>
+    <!-- Left Eye -->
+    <ellipse cx="113" cy="102" rx="9" ry="11.5" fill="#42142d"/>
+    <ellipse cx="113" cy="105" rx="7" ry="6.5" fill="#ff4da6"/>
+    <ellipse cx="113" cy="102" rx="4.5" ry="5.5" fill="#2e0a1e"/>
+    <circle cx="109.5" cy="96.5" r="3.2" fill="#ffffff"/>
+    <circle cx="116.5" cy="106.5" r="1.8" fill="#ffffff"/>
+    <path d="M102 95 Q113 86 123 94" fill="none" stroke="#42142d" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Right Eye -->
+    <ellipse cx="151" cy="102" rx="9" ry="11.5" fill="#42142d"/>
+    <ellipse cx="151" cy="105" rx="7" ry="6.5" fill="#ff4da6"/>
+    <ellipse cx="151" cy="102" rx="4.5" ry="5.5" fill="#2e0a1e"/>
+    <circle cx="147.5" cy="96.5" r="3.2" fill="#ffffff"/>
+    <circle cx="154.5" cy="106.5" r="1.8" fill="#ffffff"/>
+    <path d="M141 94 Q151 86 162 95" fill="none" stroke="#42142d" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Cute Smile -->
+  <path d="M126 118 Q132 125 138 118" fill="none" stroke="#7a1b4b" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Front Bangs & Hair Highlight -->
+  <path d="M84 96 C82 54 108 38 132 38 C156 38 182 54 180 96 C172 78 164 72 158 92 C152 74 140 70 132 90 C124 70 112 74 106 92 C100 72 92 78 84 96 Z" fill="url(#hairM)" stroke="#7a1b4b" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M104 66 Q132 54 160 66 Q132 62 104 66 Z" fill="url(#hairHi)"/>
+
+  <!-- Giant Pink Barbie Ribbon Bow on Head -->
+  <g transform="translate(132, 42)">
+    <path d="M-4 0 C-22 -18 -40 -6 -32 10 C-24 22 -8 10 -4 4 Z" fill="#ff2e93" stroke="#7a1b4b" stroke-width="2.2"/>
+    <path d="M4 0 C22 -18 40 -6 32 10 C24 22 8 10 4 4 Z" fill="#ff2e93" stroke="#7a1b4b" stroke-width="2.2"/>
+    <circle cx="0" cy="2" r="7" fill="#ff8ec7" stroke="#7a1b4b" stroke-width="2.2"/>
+  </g>
+
+  <!-- Cute Chocolate-Chip Cookie Held in Hand -->
+  <g transform="translate(178, 134)">
+    <circle cx="24" cy="24" r="21" fill="url(#cookieG)" stroke="#7a3e1b" stroke-width="2.5"/>
+    <circle cx="16" cy="17" r="3.2" fill="#5c2810"/>
+    <circle cx="31" cy="16" r="2.8" fill="#5c2810"/>
+    <circle cx="25" cy="28" r="3.4" fill="#5c2810"/>
+    <circle cx="15" cy="31" r="2.5" fill="#5c2810"/>
+    <circle cx="34" cy="30" r="2.4" fill="#5c2810"/>
+    <!-- Cute kawaii face on cookie -->
+    <circle cx="19" cy="23" r="1.6" fill="#3a1608"/>
+    <circle cx="29" cy="23" r="1.6" fill="#3a1608"/>
+    <path d="M22 25 q2 2.2 4 0" fill="none" stroke="#3a1608" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Pink heart glaze -->
+    <path d="M35 6 c-3 -4 -8 -1 -6 3.5 c1.5 3 6 5.5 6 5.5 s4.5 -2.5 6 -5.5 c2 -4.5 -3 -7.5 -6 -3.5 z" fill="#ff3c9a"/>
+  </g>
+</svg>

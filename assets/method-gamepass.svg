@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="Gamepass delivery illustration">
+  <defs>
+    <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffeaf5"/>
+      <stop offset="100%" stop-color="#ffcae6"/>
+    </linearGradient>
+    <linearGradient id="tktG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff5ca8"/>
+      <stop offset="100%" stop-color="#d81b78"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="150" rx="20" fill="url(#bgG)"/>
+  <path d="M248 28 l3 -7 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 z" fill="#ffffff"/>
+
+  <!-- Cute Pastel Kitty Mascot Holding Ticket -->
+  <g transform="translate(26, 36)">
+    <!-- Cat Ears -->
+    <path d="M18 32 L12 8 L34 20 Z" fill="#fff8fc" stroke="#7a1b4b" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M17 26 L15 14 L28 21 Z" fill="#ffb3d9"/>
+    <path d="M62 32 L68 8 L46 20 Z" fill="#fff8fc" stroke="#7a1b4b" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M63 26 L65 14 L52 21 Z" fill="#ffb3d9"/>
+    <!-- Head -->
+    <ellipse cx="40" cy="48" rx="30" ry="25" fill="#fff8fc" stroke="#7a1b4b" stroke-width="2.4"/>
+    <!-- Pink Bow on Right Ear -->
+    <path d="M56 18 L46 12 L48 24 Z M56 18 L66 12 L64 24 Z" fill="#ff2e93" stroke="#7a1b4b" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="56" cy="18" r="3.5" fill="#ffd6ec" stroke="#7a1b4b" stroke-width="1.6"/>
+    <!-- Kawaii Face -->
+    <circle cx="28" cy="48" r="3.5" fill="#3a1026"/>
+    <circle cx="27" cy="46.8" r="1.2" fill="#fff"/>
+    <circle cx="52" cy="48" r="3.5" fill="#3a1026"/>
+    <circle cx="51" cy="46.8" r="1.2" fill="#fff"/>
+    <ellipse cx="22" cy="54" rx="4.5" ry="2.4" fill="#ff8ec7" opacity="0.7"/>
+    <ellipse cx="58" cy="54" rx="4.5" ry="2.4" fill="#ff8ec7" opacity="0.7"/>
+    <path d="M36 53 q4 4 8 0" fill="none" stroke="#7a1b4b" stroke-width="2" stroke-linecap="round"/>
+    <!-- Whiskers -->
+    <path d="M14 48 L4 46 M14 54 L4 56 M66 48 L76 46 M66 54 L76 56" stroke="#7a1b4b" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sparkly Pink Gamepass Ticket -->
+  <g transform="translate(116, 30)">
+    <path d="M12 0 H126 A12 12 0 0 1 138 12 V30 A10 10 0 0 0 138 50 V68 A12 12 0 0 1 126 80 H12 A12 12 0 0 1 0 68 V50 A10 10 0 0 0 0 30 V12 A12 12 0 0 1 12 0 Z" fill="url(#tktG)" stroke="#7a1b4b" stroke-width="2.4"/>
+    <line x1="36" y1="8" x2="36" y2="72" stroke="#ffd6ec" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="86" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#ffffff">GAMEPASS</text>
+    <rect x="48" y="44" width="76" height="22" rx="11" fill="#fff0f8"/>
+    <text x="86" y="59" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="10.5" fill="#d81b78">30% TAX • 5-7D</text>
+    <!-- Star on stub -->
+    <path d="M18 32 l2.5 5 l5.5 0.8 l-4 3.8 l1 5.4 l-5 -2.6 l-5 2.6 l1 -5.4 l-4 -3.8 l5.5 -0.8 z" fill="#ffe169"/>
+  </g>
+</svg>

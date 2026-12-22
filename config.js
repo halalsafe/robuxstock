@@ -1,29 +1,33 @@
-// ============================================================
-//  ROBUX INFO PAGE CONFIG — Edit this file on GitHub anytime!
-//  Cloudflare Pages / GitHub Pages updates automatically in ~30s.
-// ============================================================
-window.INFO_CONFIG = {
-  brandName: "Sillycool Robux",
-  subtitle: "Clean game-payout Robux guide & live stock",
+// =========================================================
+// Cookie Robux — Easy Config (Edit this file on GitHub)
+// =========================================================
+window.SITE_CONFIG = {
+  brandName: "Cookie Robux",
+  subtitle: "Clean payout Robux from game",
 
-  // Live Stock & Rate
-  stockDisplay: "650K+",       // Displayed on Live Stock card
-  stockMaxK: 650,              // Max slider amount in K
-  ratePer1K: 3.9,              // USD per 1,000 Robux ($3.90 / 1K)
-  isOnline: true,              // true = "In Stock", false = "Restocking"
-  lastUpdated: "Live Now",     // e.g. "Updated Today" or "Live Now"
+  // Live Stock & Pricing
+  isOnline: true,
+  statusText: "Stock Available",
+  stockDisplay: "650K+",
+  stockMaxK: 650,          // Slider maximum (in thousands)
+  ratePer1K: 3.9,          // USD per 1,000 Robux
 
-  // Roblox Group Link (shown on Group Payouts card)
+  // Minimum Order Settings
+  sliderMinK: 10,          // Slider goes down to 10K
+  minOrderK: 50,           // Actual minimum order is 50K
+  defaultOrderK: 50,       // Default calculator value
+
+  // Roblox Group Link
   groupName: "Sillycool Studios",
   groupUrl: "https://www.roblox.com/communities/925992737/Sillycool-Studios#!",
 
-  // Accepted Crypto
-  cryptoCoins: ["USDT", "LTC", "SOL", "BTC", "ETH"],
-
-  // Accepted Middlemen ONLY
+  // Accepted Middlemen (clickable links + copy)
   middlemen: [
-    { name: "Halal", badge: "Verified MM", note: "Trusted escrow middleman" },
-    { name: "Jace",  badge: "Verified MM", note: "Trusted escrow middleman" },
-    { name: "Astro", badge: "Verified MM", note: "Trusted escrow middleman" }
-  ]
+    { name: "Astro MM", handle: "discord.gg/astromm", url: "https://discord.gg/astromm" },
+    { name: "Jace MM",  handle: "discord.gg/jace",    url: "https://discord.gg/jace" },
+    { name: "Halal MM", handle: "discord.gg/Fdeppp4N8y", url: "https://discord.gg/Fdeppp4N8y" }
+  ],
+
+  // Accepted Cryptocurrencies
+  cryptos: ["USDT", "LTC", "SOL", "BTC", "ETH"]
 };

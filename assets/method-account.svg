@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="Account handoff illustration">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe7f4"/>
+      <stop offset="100%" stop-color="#ffd0ea"/>
+    </linearGradient>
+    <linearGradient id="cardA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fff0f8"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="150" rx="20" fill="url(#bgA)"/>
+  <!-- Sparkles -->
+  <path d="M26 30 l3 -8 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 z" fill="#fff"/>
+  <path d="M250 32 l2.5 -6 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 z" fill="#ff4da6" opacity="0.6"/>
+
+  <!-- Cute Chibi Girl Head on Left -->
+  <g transform="translate(26, 26)">
+    <path d="M20 52 C14 78 18 96 32 102 L68 102 C82 96 86 78 80 52 Z" fill="#ff66b2" stroke="#7a1b4b" stroke-width="2.4"/>
+    <ellipse cx="50" cy="54" rx="28" ry="26" fill="#ffe8de" stroke="#7a1b4b" stroke-width="2.4"/>
+    <ellipse cx="32" cy="61" rx="5" ry="2.8" fill="#ff84bc" opacity="0.55"/>
+    <ellipse cx="68" cy="61" rx="5" ry="2.8" fill="#ff84bc" opacity="0.55"/>
+    <!-- Eyes -->
+    <ellipse cx="38" cy="54" rx="5.5" ry="7" fill="#3a1026"/>
+    <circle cx="36" cy="51" r="2.1" fill="#fff"/>
+    <ellipse cx="62" cy="54" rx="5.5" ry="7" fill="#3a1026"/>
+    <circle cx="60" cy="51" r="2.1" fill="#fff"/>
+    <path d="M46 64 q4 4 8 0" fill="none" stroke="#7a1b4b" stroke-width="2" stroke-linecap="round"/>
+    <!-- Bangs & Bow -->
+    <path d="M22 50 C20 24 36 16 50 16 C64 16 80 24 78 50 C70 38 62 36 56 46 C50 34 44 36 40 46 C34 36 28 38 22 50 Z" fill="#ff66b2" stroke="#7a1b4b" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M48 16 C36 6 24 12 30 22 C36 28 46 20 48 18 Z M52 16 C64 6 76 12 70 22 C64 28 54 20 52 18 Z" fill="#ff2e93" stroke="#7a1b4b" stroke-width="2"/>
+    <circle cx="50" cy="18" r="4.5" fill="#ffc2e2" stroke="#7a1b4b" stroke-width="1.8"/>
+  </g>
+
+  <!-- VIP Pre-Loaded Roblox Account Card -->
+  <g transform="translate(124, 30)">
+    <rect x="0" y="0" width="130" height="86" rx="16" fill="url(#cardA)" stroke="#ff74b8" stroke-width="2.5"/>
+    <rect x="12" y="14" width="32" height="32" rx="10" fill="#ffd6ec" stroke="#ff5ca8" stroke-width="2"/>
+    <!-- Mini Cute Avatar Icon -->
+    <circle cx="28" cy="26" r="6" fill="#ff4da6"/>
+    <path d="M18 42 c2 -6 18 -6 20 0" fill="#ff4da6"/>
+    <!-- Account Lines -->
+    <rect x="52" y="17" width="64" height="8" rx="4" fill="#ff5ca8"/>
+    <rect x="52" y="31" width="46" height="6" rx="3" fill="#ffb3d9"/>
+    <!-- Balance Pill -->
+    <rect x="12" y="54" width="106" height="22" rx="11" fill="#ff2e93"/>
+    <text x="65" y="69" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11" fill="#ffffff">PRE-LOADED R$</text>
+  </g>
+
+  <!-- Golden Key Badge -->
+  <g transform="translate(104, 88)">
+    <circle cx="16" cy="16" r="14" fill="#ffe169" stroke="#9e6b00" stroke-width="2.2"/>
+    <circle cx="13" cy="16" r="4.5" fill="none" stroke="#9e6b00" stroke-width="2.2"/>
+    <path d="M17.5 16 L26 16 M22 16 L22 20 M25 16 L25 19" stroke="#9e6b00" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,9 +1,12 @@
-# Sillycool Robux — Pink Barbie Info Page (v2)
+# Cookie Robux
 
-## Update Live Stock / Rate / Group Link
-Edit **`config.js`** directly in your GitHub repo (`robuxstock`) and commit. Cloudflare Pages automatically redeploys in ~30 seconds.
+Lightweight, fast pink Barbie-core info page for **Cookie Robux**.
 
-## Files Included
-- `index.html` — Responsive pinkish Barbie-aesthetic info page (Calculator + Live Stock, Account/Gamepass/Group explanations with direct group link, MM & Crypto)
-- `config.js` — Easy-to-edit stock, rate, status, group URL, crypto coins, and MM list
-- `.nojekyll` — Clean static hosting
+## Files
+- `index.html` — Main info page (Calculator, Live Stock, Delivery Methods, MM Links, Crypto)
+- `config.js` — Edit live stock, rate, minimum order (50K), Roblox group URL, and MM links here
+- `assets/` — Custom kawaii chibi SVG illustrations (zero external image dependencies)
+- `.nojekyll` — Clean static deploy on GitHub / Cloudflare Pages
+
+## Updating Live Stock
+Edit `config.js` on GitHub and commit — Cloudflare Pages auto-redeploys in ~30 seconds.
